@@ -4,11 +4,17 @@ import { applicationConfig, Meta, moduleMetadata, StoryObj } from "@storybook/an
 import { of } from "rxjs";
 
 import { CollectionAdminService } from "@bitwarden/admin-console/common";
+import {
+  ACCESS_RULE_DESCRIPTION_MAX_LENGTH,
+  AccessRuleSdkService,
+  AccessRuleView,
+} from "@bitwarden/bit-pam";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { DialogService, ToastService } from "@bitwarden/components";
+import { startClockAtStoryNow } from "@bitwarden/storybook";
 import { PreloadedEnglishI18nModule } from "@bitwarden/web-vault/app/core/tests";
 
-import { AccessRuleSdkService, AccessRuleView } from "..";
+import { GovernedCollectionsService } from "../services/governed-collections.service";
 
 import { AccessRulesComponent } from "./access-rules.component";
 
@@ -57,6 +63,7 @@ const RULES: AccessRuleView[] = [
     conditions: [{ kind: "human_approval" }],
     collections: ["col-2", "col-3"],
     defaultLeaseDurationSeconds: 30 * 60,
+    maxLeaseDurationSeconds: 15 * 60,
     singleActiveLease: true,
     revisionDate: "2024-04-20T14:30:00.000Z",
   }),
@@ -66,6 +73,7 @@ const RULES: AccessRuleView[] = [
     enabled: false,
     collections: ["col-4"],
     defaultLeaseDurationSeconds: 8 * 60 * 60,
+    maxLeaseDurationSeconds: 24 * 60 * 60,
     revisionDate: "2024-03-15T08:00:00.000Z",
   }),
   rule({
@@ -74,6 +82,14 @@ const RULES: AccessRuleView[] = [
     conditions: [{ kind: "ip_allowlist", cidrs: ["192.168.0.0/16"] }],
     defaultLeaseDurationSeconds: 15 * 60,
     revisionDate: "2024-05-10T18:45:00.000Z",
+  }),
+  rule({
+    id: "rule-5",
+    name: "Payments platform on-call rotation",
+    description: "D".repeat(ACCESS_RULE_DESCRIPTION_MAX_LENGTH),
+    collections: ["col-5"],
+    defaultLeaseDurationSeconds: 60 * 60,
+    revisionDate: "2024-05-11T10:00:00.000Z",
   }),
 ];
 
@@ -88,6 +104,7 @@ function pamApi(listAccessRules: () => Promise<AccessRuleView[]>): Partial<Acces
 export default {
   title: "Web/PAM/Access Rules",
   component: AccessRulesComponent,
+  beforeEach: startClockAtStoryNow,
   decorators: [
     applicationConfig({
       providers: [
@@ -105,6 +122,8 @@ export default {
         { provide: DialogService, useValue: { openSimpleDialog: () => Promise.resolve(false) } },
         { provide: ToastService, useValue: { showToast: () => {} } },
         { provide: AccessRuleSdkService, useValue: pamApi(() => Promise.resolve(RULES)) },
+        // Injected by `AccessRulesService`, which only ever calls `invalidate` here.
+        { provide: GovernedCollectionsService, useValue: { invalidate: () => {} } },
       ],
     }),
   ],
@@ -112,7 +131,7 @@ export default {
 
 type Story = StoryObj<AccessRulesComponent>;
 
-/** The populated table: a mix of enabled/disabled rules, conditions, and lease windows. */
+/** A mix of active and inactive rules, conditions and duration caps. */
 export const Default: Story = {};
 
 /** No rules yet, so the empty state offers the starter templates. */

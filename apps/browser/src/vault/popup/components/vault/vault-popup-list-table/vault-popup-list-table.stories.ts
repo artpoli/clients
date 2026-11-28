@@ -18,7 +18,6 @@ import {
   distinctUntilChanged,
   filter,
   map,
-  NEVER,
   of,
   startWith,
   timer,
@@ -27,7 +26,9 @@ import {
 import { CollectionService } from "@bitwarden/admin-console/common";
 import { WINDOW } from "@bitwarden/angular/services/injection-tokens";
 import { OrganizationService } from "@bitwarden/common/admin-console/abstractions/organization/organization.service.abstraction";
+import { PermissionsApi } from "@bitwarden/common/admin-console/models/api/permissions.api";
 import { CollectionView } from "@bitwarden/common/admin-console/models/collections";
+import { OrganizationData } from "@bitwarden/common/admin-console/models/data/organization.data";
 import { Organization } from "@bitwarden/common/admin-console/models/domain/organization";
 import { AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { DomainSettingsService } from "@bitwarden/common/autofill/services/domain-settings.service";
@@ -42,6 +43,7 @@ import { PlatformUtilsService } from "@bitwarden/common/platform/abstractions/pl
 import { CollectionId, OrganizationId } from "@bitwarden/common/types/guid";
 import { CipherArchiveService } from "@bitwarden/common/vault/abstractions/cipher-archive.service";
 import { CipherService } from "@bitwarden/common/vault/abstractions/cipher.service";
+import { RevealedCipherService } from "@bitwarden/common/vault/abstractions/revealed-cipher.service";
 import { TotpService } from "@bitwarden/common/vault/abstractions/totp.service";
 import { CipherType } from "@bitwarden/common/vault/enums";
 import { AttachmentView } from "@bitwarden/common/vault/models/view/attachment.view";
@@ -49,6 +51,7 @@ import { CipherView } from "@bitwarden/common/vault/models/view/cipher.view";
 import { FolderView } from "@bitwarden/common/vault/models/view/folder.view";
 import { LoginUriView } from "@bitwarden/common/vault/models/view/login-uri.view";
 import { CipherAuthorizationService } from "@bitwarden/common/vault/services/cipher-authorization.service";
+import { NoopRevealedCipherService } from "@bitwarden/common/vault/services/noop-revealed-cipher.service";
 import { RestrictedItemTypesService } from "@bitwarden/common/vault/services/restricted-item-types.service";
 import {
   CalloutModule,
@@ -58,9 +61,11 @@ import {
   ScrollLayoutService,
   ToastService,
 } from "@bitwarden/components";
+import { ConsoleLogService, LogService } from "@bitwarden/logging";
 import { StateProvider } from "@bitwarden/state";
 import { ShareLinkService } from "@bitwarden/tools-share";
 import {
+  CoachmarkService,
   MY_VAULT,
   orgIconTile,
   PasswordRepromptService,
@@ -88,9 +93,22 @@ import {
 import { VaultPopupLoadingService } from "../../../services/vault-popup-loading.service";
 import { VaultPopupScrollPositionService } from "../../../services/vault-popup-scroll-position.service";
 import { VaultPopupSectionService } from "../../../services/vault-popup-section.service";
+import { VaultPopupTourService } from "../../../services/vault-popup-tour.service";
 import { PopupCipherViewLike } from "../../../views/popup-cipher.view";
 
 import { VaultPopupListTableComponent } from "./vault-popup-list-table.component";
+
+function buildTestOrganization(
+  def: Partial<Omit<Organization, "permissions" | "id">> & {
+    id?: string;
+    permissions?: Partial<PermissionsApi>;
+  } = {},
+): Organization {
+  const { permissions, ...rest } = def;
+  const org = Object.assign(new Organization(new OrganizationData({} as any, {} as any)), rest);
+  org.permissions = Object.assign(new PermissionsApi(), permissions ?? {});
+  return org;
+}
 
 // Real `CipherView` instances rather than hand-mocked shapes: the row reads derived values (e.g. the
 // `subTitle` getter that surfaces a login's username) straight off the model, so building the actual
@@ -209,9 +227,10 @@ const inOrganization = (
   cipher.organizationId = organizationId;
   cipher.collectionIds = collectionNames.map(() => crypto.randomUUID());
 
-  const organization = new Organization();
-  organization.id = organizationId;
-  organization.productTierType = productTierType;
+  const organization = buildTestOrganization({
+    id: organizationId,
+    productTierType,
+  });
 
   const collections = collectionNames.map(
     (name, i) =>
@@ -269,6 +288,8 @@ type StoryArgs = {
   vfo1Enabled?: boolean;
   /** The vault the page is narrowed to. Defaults to All items. */
   scope?: VaultScope;
+  /** Shared folder filter options. Defaults to {@link COLLECTION_OPTIONS}. */
+  collectionOptions?: typeof COLLECTION_OPTIONS;
 };
 
 // Option sets for the toolbar's filter chips. A chip only renders when its stream has entries, so
@@ -318,6 +339,57 @@ const COLLECTION_OPTIONS = [
   { value: { id: "col-mkt", name: "Marketing" } as CollectionView, label: "Marketing" },
 ];
 
+// A realistically sized set of Acme Co shared folders, for the full vault page.
+const SHARED_FOLDER_OPTIONS = [
+  "Customer Success",
+  "Design",
+  "DevOps",
+  "Engineering",
+  "Executive",
+  "Facilities",
+  "Finance",
+  "Human Resources",
+  "IT",
+  "Legal",
+  "Marketing",
+  "Product",
+  "Sales",
+  "Security",
+  "Support",
+].map((name) => ({
+  value: new CollectionView({
+    id: `col-${name.toLowerCase().replace(/ /g, "-")}` as CollectionId,
+    organizationId: "org-engineering" as OrganizationId,
+    name,
+  }),
+  label: name,
+}));
+
+/** Place a cipher in Acme Co, inside the given shared folders. */
+const inSharedFolders = (
+  cipher: CipherView,
+  folders: typeof SHARED_FOLDER_OPTIONS,
+): PopupCipherViewLike => {
+  const organization = buildTestOrganization();
+  organization.id = "org-engineering" as OrganizationId;
+  organization.productTierType = ProductTierType.Enterprise;
+
+  cipher.organizationId = organization.id;
+  cipher.collectionIds = folders.map((folder) => folder.value.id);
+  const collections = folders.map((folder) => folder.value);
+  return Object.assign(cipher, { organization, collections }) as PopupCipherViewLike;
+};
+
+// Two logins per shared folder, plus a couple that sit in several at once.
+const SHARED_FOLDER_CIPHERS: PopupCipherViewLike[] = [
+  ...SHARED_FOLDER_OPTIONS.flatMap((folder) => [
+    inSharedFolders(makeLogin(), [folder]),
+    inSharedFolders(makeLogin(), [folder]),
+  ]),
+  inSharedFolders(makeCard(), SHARED_FOLDER_OPTIONS.slice(0, 3)),
+  inSharedFolders(makeLogin(), SHARED_FOLDER_OPTIONS.slice(5, 7)),
+];
+
 // Nested to exercise the tree flattening: the child renders as its own option, labeled with only
 // its trailing segment.
 const FOLDER_OPTIONS = [
@@ -336,6 +408,23 @@ const CIPHER_TYPE_OPTIONS = [
   { value: CipherType.SecureNote, label: "Note" },
 ];
 
+/** Avoids constructing the real service, which needs OrganizationService/CollectionService/etc. */
+const mockCoachmarkService: Partial<CoachmarkService> = {
+  activeStepId: signal(null),
+  currentStepNumber: signal(0),
+  totalSteps: signal(0),
+  isRunning: signal(false),
+  isStepActive: () => false,
+  getStepPosition: () => undefined,
+  getStepTitle: () => "",
+  getStepDescription: () => "",
+  getStepLearnMoreUrl: () => undefined,
+  previousStep: () => Promise.resolve(),
+  nextStep: () => Promise.resolve(),
+  completeTour: () => Promise.resolve(),
+  startTour: () => Promise.resolve(),
+};
+
 const buildProviders = (args: StoryArgs) => {
   const autoFillCiphers$ = new BehaviorSubject(args.autoFillCiphers);
   const favoriteCiphers$ = new BehaviorSubject(args.favoriteCiphers);
@@ -344,7 +433,7 @@ const buildProviders = (args: StoryArgs) => {
   // The all-items list narrows as the user searches; keep the unfiltered set to search against.
   const allItems = args.filteredCiphers;
   const filteredCiphers$ = new BehaviorSubject(allItems);
-  const searchText$ = new BehaviorSubject("");
+  const searchText = signal("");
   const hasSearchText$ = new BehaviorSubject(false);
 
   // Mirrors the real service: the list counts as filtered when search text or any restored filter
@@ -355,9 +444,9 @@ const buildProviders = (args: StoryArgs) => {
   const hasFilterApplied$ = new BehaviorSubject(filtersApplied);
 
   // Minimal stand-in for the real search service so the toolbar search folds the list live.
-  const applyFilter = (text: string) => {
+  const applyScopedFilter = (text: string) => {
     const term = (text ?? "").trim().toLowerCase();
-    searchText$.next(text ?? "");
+    searchText.set(text ?? "");
     hasSearchText$.next(term.length > 0);
     hasFilterApplied$.next(filtersApplied || term.length > 0);
     filteredCiphers$.next(
@@ -384,9 +473,7 @@ const buildProviders = (args: StoryArgs) => {
       useValue: {
         restoreFilters$: () => of(args.appliedFilters ?? {}),
         saveFilters: () => {},
-        clearVaultScopedFilters: () => {},
         filterDialogOpen: signal(false),
-        vaultScopedFiltersCleared$: NEVER,
         suspended$: () => of(false),
         selectedFilters$: of({
           cipherType: null,
@@ -397,7 +484,7 @@ const buildProviders = (args: StoryArgs) => {
         cipherTypes$: of(CIPHER_TYPE_OPTIONS),
         organizations$: of(ORGANIZATION_OPTIONS),
         organizationNames$: of(ORGANIZATION_NAMES),
-        collections$: of(COLLECTION_OPTIONS),
+        collections$: of(args.collectionOptions ?? COLLECTION_OPTIONS),
         folders$: of(FOLDER_OPTIONS),
       },
     },
@@ -410,14 +497,14 @@ const buildProviders = (args: StoryArgs) => {
         // The folder chip's options come from the unsearched list, not the rendered rows.
         activeCiphers$: filteredCiphers$.asObservable(),
         loading$: loading$.asObservable(),
-        searchText$: searchText$.asObservable(),
+        searchText,
         hasSearchText$: hasSearchText$.asObservable(),
         hasFilterApplied$: hasFilterApplied$.asObservable(),
         // No story exercises the suspended-organization notice.
         showDeactivatedOrg$: of(false),
         // Mirrors the real service: whether the account has any items at all, ignoring search/filters.
         emptyVault$: of(allItems.length === 0),
-        applyFilter,
+        applyScopedFilter,
       },
     },
     {
@@ -562,10 +649,17 @@ const buildProviders = (args: StoryArgs) => {
           filters: "Filters",
           filtersSelected: "__$1__ selected",
           removeItem: "Remove __$1__",
+          // The active-filter chip group's "+N" chip and its popover.
+          showMore: "Show more",
+          showMoreCount: "Show __$1__ more",
           clear: "Clear",
           clearAll: "Clear all",
           done: "Done",
           back: "Back",
+          // The tour's coachmarks render their popover templates even when no step is active.
+          learnMore: "Learn more",
+          coachmarkStepsIndicator: "__$1__ of __$2__",
+          next: "Next",
           noMatchingItems: "No matching items",
           noDetailsToCopy: "No details to copy",
           importItems: "Import items",
@@ -578,9 +672,12 @@ const buildProviders = (args: StoryArgs) => {
           noItemsInVaults: "Your vaults are empty",
           noItemsInOrganizationVault: (name) => `No items in ${name}`,
           noItemsInSharedFolder: (name) => `No items in ${name}`,
+          noItemsInFolder: (name) => `No items in ${name}`,
           emptyVaultsDescription: "Add logins, IDs, cards, and other items to get started.",
           emptySharedFolderDescription: (name) =>
             `Add items to this shared folder, then give access to other ${name} members.`,
+          emptyFolderDescription:
+            "Add items to this folder. You’ll be able to quickly access them using vault filters.",
           noItemsInTrash: "No items in trash",
           noItemsInTrashDescription:
             "Items you delete will appear here and be permanently deleted after 30 days.",
@@ -589,6 +686,7 @@ const buildProviders = (args: StoryArgs) => {
             "Archived items will appear here and will be excluded from general search results and autofill suggestions.",
         }),
     },
+    { provide: LogService, useFactory: () => new ConsoleLogService(true) },
     {
       provide: EnvironmentService,
       useValue: { environment$: of({ getIconsUrl: () => "https://icons.bitwarden.net" }) },
@@ -614,6 +712,7 @@ const buildProviders = (args: StoryArgs) => {
         getUser: () => ({ update: async () => {} }),
       },
     },
+    { provide: RevealedCipherService, useClass: NoopRevealedCipherService },
     {
       provide: RestrictedItemTypesService,
       useValue: { restricted$: of([]) },
@@ -638,6 +737,11 @@ const buildProviders = (args: StoryArgs) => {
     },
     { provide: EventCollectionService, useValue: {} },
     { provide: TotpService, useValue: {} },
+    { provide: CoachmarkService, useValue: mockCoachmarkService },
+    {
+      provide: VaultPopupTourService,
+      useValue: { sharedFoldersRow: signal(null), filterDialogOpen: signal(false) },
+    },
     {
       provide: BillingAccountProfileStateService,
       useValue: { hasPremiumFromAnySource$: () => of(true) },
@@ -693,9 +797,15 @@ export const VaultPage: Story = {
       providers: buildProviders({
         autoFillCiphers: AUTOFILL_CIPHERS,
         favoriteCiphers: FAVORITE_CIPHERS,
-        filteredCiphers: [...AUTOFILL_CIPHERS, ...FAVORITE_CIPHERS, ...ALL_ITEM_CIPHERS],
+        filteredCiphers: [
+          ...AUTOFILL_CIPHERS,
+          ...FAVORITE_CIPHERS,
+          ...ALL_ITEM_CIPHERS,
+          ...SHARED_FOLDER_CIPHERS,
+        ],
         loading: false,
         vfo1Enabled: true,
+        collectionOptions: SHARED_FOLDER_OPTIONS,
       }),
     }),
     moduleMetadata({ imports: [PopupPageComponent, PopupHeaderComponent, CalloutModule] }),

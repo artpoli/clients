@@ -1,19 +1,16 @@
 import { TestBed } from "@angular/core/testing";
-import { mock, MockProxy } from "jest-mock-extended";
-import { firstValueFrom } from "rxjs";
+import { BehaviorSubject, firstValueFrom } from "rxjs";
 
-import { LogService } from "@bitwarden/common/platform/abstractions/log.service";
+import { AccountInfo, AccountService } from "@bitwarden/common/auth/abstractions/account.service";
 import { StateProvider } from "@bitwarden/common/platform/state";
 import { UserId } from "@bitwarden/user-core";
 
 import { FakeStateProvider, mockAccountServiceWith } from "../../../../../../libs/common/spec";
 import { NUDGE_DISMISSED_DISK_KEY, NudgeType } from "../nudges.service";
-import { VaultProfileService } from "../vault-profile.service";
 
 import {
   VFO1_GA_RELEASE_DATE,
   VFO1_ONBOARDING_WINDOW_MONTHS,
-  VFO1_WALKTHROUGH_ACCOUNT_AGE_DAYS,
   Vfo1OnboardingNudgeService,
 } from "./vfo1-onboarding-nudge.service";
 
@@ -31,8 +28,7 @@ function gaDatePlusMonths(months: number): Date {
 
 describe("Vfo1OnboardingNudgeService", () => {
   let service: Vfo1OnboardingNudgeService;
-  let vaultProfileService: MockProxy<VaultProfileService>;
-  let logService: MockProxy<LogService>;
+  let accounts$: BehaviorSubject<Record<UserId, AccountInfo>>;
   let fakeStateProvider: FakeStateProvider;
   const userId = "user-id" as UserId;
   const nudgeType = NudgeType.Vfo1NewExperience;
@@ -40,22 +36,24 @@ describe("Vfo1OnboardingNudgeService", () => {
   const preGaAccount = gaDatePlusDays(-30);
   const insideWindow = gaDatePlusMonths(1);
 
+  function setCreationDate(creationDate: Date) {
+    accounts$.next({ [userId]: { creationDate } as AccountInfo });
+  }
+
   beforeEach(() => {
     jest.useFakeTimers();
     jest.setSystemTime(insideWindow);
 
     fakeStateProvider = new FakeStateProvider(mockAccountServiceWith(userId));
-    vaultProfileService = mock<VaultProfileService>();
-    logService = mock<LogService>();
+    accounts$ = new BehaviorSubject<Record<UserId, AccountInfo>>({});
 
-    vaultProfileService.getProfileCreationDate.mockResolvedValue(preGaAccount);
+    setCreationDate(preGaAccount);
 
     TestBed.configureTestingModule({
       providers: [
         Vfo1OnboardingNudgeService,
         { provide: StateProvider, useValue: fakeStateProvider },
-        { provide: VaultProfileService, useValue: vaultProfileService },
-        { provide: LogService, useValue: logService },
+        { provide: AccountService, useValue: { accounts$ } },
       ],
     });
 
@@ -77,7 +75,7 @@ describe("Vfo1OnboardingNudgeService", () => {
     });
 
     it("reports the nudge as dismissed for an account created after the GA release date", async () => {
-      vaultProfileService.getProfileCreationDate.mockResolvedValue(gaDatePlusDays(1));
+      setCreationDate(gaDatePlusDays(1));
 
       const result = await firstValueFrom(service.nudgeStatus$(nudgeType, userId));
 
@@ -88,7 +86,7 @@ describe("Vfo1OnboardingNudgeService", () => {
     });
 
     it("reports the nudge as dismissed for an account created exactly on the GA release date", async () => {
-      vaultProfileService.getProfileCreationDate.mockResolvedValue(new Date(VFO1_GA_RELEASE_DATE));
+      setCreationDate(new Date(VFO1_GA_RELEASE_DATE));
 
       const result = await firstValueFrom(service.nudgeStatus$(nudgeType, userId));
 
@@ -98,34 +96,12 @@ describe("Vfo1OnboardingNudgeService", () => {
       });
     });
 
-    describe("walkthrough", () => {
-      it("is dismissed for an account created less than the account-age cutoff before GA", async () => {
-        vaultProfileService.getProfileCreationDate.mockResolvedValue(
-          gaDatePlusDays(-(VFO1_WALKTHROUGH_ACCOUNT_AGE_DAYS - 1)),
-        );
+    it("reports the walkthrough as active for an account created shortly before GA", async () => {
+      setCreationDate(gaDatePlusDays(-10));
 
-        const walkthrough = await firstValueFrom(
-          service.nudgeStatus$(NudgeType.Vfo1Walkthrough, userId),
-        );
-        const newExperience = await firstValueFrom(
-          service.nudgeStatus$(NudgeType.Vfo1NewExperience, userId),
-        );
+      const result = await firstValueFrom(service.nudgeStatus$(NudgeType.Vfo1Walkthrough, userId));
 
-        expect(walkthrough.hasSpotlightDismissed).toBe(true);
-        expect(newExperience.hasSpotlightDismissed).toBe(false);
-      });
-
-      it("is active for an account created more than the account-age cutoff before GA", async () => {
-        vaultProfileService.getProfileCreationDate.mockResolvedValue(
-          gaDatePlusDays(-(VFO1_WALKTHROUGH_ACCOUNT_AGE_DAYS + 1)),
-        );
-
-        const result = await firstValueFrom(
-          service.nudgeStatus$(NudgeType.Vfo1Walkthrough, userId),
-        );
-
-        expect(result.hasSpotlightDismissed).toBe(false);
-      });
+      expect(result.hasSpotlightDismissed).toBe(false);
     });
 
     it("reports the nudge as dismissed once the onboarding window has closed", async () => {
@@ -165,8 +141,8 @@ describe("Vfo1OnboardingNudgeService", () => {
       });
     });
 
-    it("reports the nudge as dismissed when the profile creation date cannot be read", async () => {
-      vaultProfileService.getProfileCreationDate.mockRejectedValue(new Error("network error"));
+    it("reports the nudge as dismissed when the account is not found", async () => {
+      accounts$.next({});
 
       const result = await firstValueFrom(service.nudgeStatus$(nudgeType, userId));
 
@@ -174,7 +150,6 @@ describe("Vfo1OnboardingNudgeService", () => {
         hasBadgeDismissed: true,
         hasSpotlightDismissed: true,
       });
-      expect(logService.error).toHaveBeenCalledWith("Error getting profile creation date");
     });
   });
 

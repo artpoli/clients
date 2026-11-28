@@ -14,6 +14,9 @@
     }
   </span>
   <div bitDialogContent>
+    @if (editMode && accessRuleCallout) {
+      <ng-container *ngComponentOutlet="accessRuleCallout; inputs: { collection: collection() }" />
+    }
     @if (loading()) {
       <ng-container #spinner>
         <i class="bwi bwi-spinner bwi-lg bwi-spin" aria-hidden="true"></i>

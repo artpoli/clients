@@ -26,6 +26,12 @@
   "createAccount": {
     "message": "Δημιουργία λογαριασμού"
   },
+  "welcomeToBitwarden": {
+    "message": "Καλώς ορίσατε στο Bitwarden"
+  },
+  "createYourAccountOrLogIn": {
+    "message": "Δημιουργήστε τον λογαριασμό σας ή συνδεθείτε"
+  },
   "newToBitwarden": {
     "message": "Νέος/α στο Bitwarden;"
   },
@@ -75,7 +81,7 @@
     "message": "Η υπόδειξη του κύριου κωδικού μπορεί να σας βοηθήσει να θυμηθείτε τον κωδικό σας, σε περίπτωση που τον ξεχάσετε."
   },
   "masterPassHintText": {
-    "message": "Αν ξεχάσετε τον κωδικό πρόσβασής σας, η υπενθύμιση του μπορεί να σταλεί στο ηλ. ταχυδρομείο σας. $CURRENT$/$MAXIMUM$ μέγιστοι χαρακτήρες.",
+    "message": "Εάν ξεχάσετε τον κωδικό πρόσβασής σας, μπορείτε να ζητήσετε να αποσταλεί μια υπόδειξη στη διεύθυνση email σας. $CURRENT$/$MAXIMUM$ χαρακτήρες το πολύ.",
     "placeholders": {
       "current": {
         "content": "$1",
@@ -279,7 +285,7 @@
     "message": "Δεν υπάρχουν διαθέσιμες συνδέσεις για αυτόματη συμπλήρωση στην τρέχουσα καρτέλα του περιηγητή."
   },
   "addLogin": {
-    "message": "Προσθήκη μίας σύνδεσης"
+    "message": "Προσθήκη σύνδεσης"
   },
   "addItem": {
     "message": "Προσθήκη στοιχείου"
@@ -303,7 +309,7 @@
     "message": "Συνέχεια"
   },
   "sendVerificationCode": {
-    "message": "Στείλτε έναν κωδικό επαλήθευσης στο ηλ. ταχυδρομείο σας"
+    "message": "Στείλτε έναν κωδικό επαλήθευσης στη διεύθυνση email σας"
   },
   "sendCode": {
     "message": "Αποστολή κωδικού"
@@ -338,9 +344,6 @@
   "continueToBrowserExtensionStoreDesc": {
     "message": "Βοηθήστε άλλους να μάθουν αν το Bitwarden είναι κατάλληλο για αυτούς. Επισκεφθείτε το κατάστημα επεκτάσεων του περιηγητή σας και αφήστε τώρα μια βαθμολογία."
   },
-  "changeMasterPasswordOnWebConfirmation": {
-    "message": "Μπορείτε να αλλάξετε τον κύριο κωδικό πρόσβασής σας στη διαδικτυακή εφαρμογή του Bitwarden."
-  },
   "fingerprintPhrase": {
     "message": "Αναγνωριστική φράση χρήστη",
     "description": "A 'fingerprint phrase' is a unique word phrase (similar to a passphrase) that a user can use to authenticate their public key with another user, for the purposes of sharing."
@@ -350,7 +353,7 @@
     "description": "A 'fingerprint phrase' is a unique word phrase (similar to a passphrase) that a user can use to authenticate their public key with another user, for the purposes of sharing."
   },
   "twoStepLogin": {
-    "message": "Σύνδεση σε δύο βήματα"
+    "message": "Σύνδεση δύο βημάτων"
   },
   "logOut": {
     "message": "Αποσύνδεση"
@@ -374,7 +377,7 @@
     "message": "Bitwarden Authenticator"
   },
   "continueToAuthenticatorPageDesc": {
-    "message": "Ο αυθεντικοποιητής Bitwarden σάς επιτρέπει να αποθηκεύετε τα κλειδιά αυθεντικοποίησης και να δημιουργείτε κωδικούς TOTP για ροές επαλήθευσης δύο βημάτων. Μάθετε περισσότερα στην ιστοσελίδα bitwarden.com"
+    "message": "Το Bitwarden Authenticator σάς επιτρέπει να αποθηκεύετε κλειδιά ελέγχου ταυτότητας και να δημιουργείτε κωδικούς TOTP για διαδικασίες επαλήθευσης δύο βημάτων. Μάθετε περισσότερα στον ιστότοπο bitwarden.com"
   },
   "bitwardenSecretsManager": {
     "message": "Bitwarden Secrets Manager"
@@ -432,6 +435,29 @@
   },
   "folderHintText": {
     "message": "Τοποθετήστε έναν φάκελο μέσα σε έναν άλλο προσθέτοντας ως πρόθεμα το όνομα του γονικού φακέλου ακολουθούμενο από «/». Παράδειγμα: Κοινωνικά/Φόρουμ"
+  },
+  "nestFolderUnder": {
+    "message": "Nest folder under"
+  },
+  "nestFolderUnderNone": {
+    "message": "None",
+    "description": "Option in the 'Nest folder under' select for a folder that is not nested under another folder."
+  },
+  "folderNameSlashNotAllowed": {
+    "message": "/ is not allowed in folder names. Remove the /."
+  },
+  "folderNestingCalloutDesc": {
+    "message": "To nest a folder, choose its parent from the Nest folder under field. You no longer need to add a slash to the name."
+  },
+  "deletedParentFolder": {
+    "message": "$NAME$ (Deleted)",
+    "description": "A parent folder in the Nest folder under list that no longer exists, for example because it was renamed.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Family"
+      }
+    }
   },
   "noFoldersAdded": {
     "message": "Δεν έχουν προστεθεί φάκελοι"
@@ -501,7 +527,7 @@
     "message": "Ο κωδικός πρόσβασης δημιουργήθηκε"
   },
   "passphraseGenerated": {
-    "message": "Το συνθηματικό δημιουργήθηκε"
+    "message": "Η φράση πρόσβασης δημιουργήθηκε"
   },
   "usernameGenerated": {
     "message": "Το όνομα χρήστη δημιουργήθηκε"
@@ -516,7 +542,7 @@
     "message": "Επιλογές"
   },
   "optionsForItem": {
-    "message": "Επιλογές για $NAME$",
+    "message": "Επιλογές για το «$NAME$»",
     "placeholders": {
       "name": {
         "content": "$1",
@@ -560,6 +586,20 @@
   "noItemsInMyVault": {
     "message": "Δεν υπάρχουν στοιχεία στη «Θυρίδα μου»"
   },
+  "noItemsInFolder": {
+    "message": "Δεν υπάρχουν στοιχεία στο «$FOLDER_NAME$»",
+    "description": "Title of the empty state shown on one of the user's own folders when it holds no items.",
+    "placeholders": {
+      "folder_name": {
+        "content": "$1",
+        "example": "Banking"
+      }
+    }
+  },
+  "emptyFolderDescription": {
+    "message": "Προσθέστε στοιχεία σε αυτόν τον φάκελο. Θα μπορείτε να έχετε γρήγορη πρόσβαση σε αυτά μέσω των φίλτρων θυρίδας.",
+    "description": "Description of the empty state shown on one of the user's own folders when it holds no items."
+  },
   "emptyMyItems": {
     "message": "Δεν υπάρχουν στοιχεία στα «Στοιχεία μου»"
   },
@@ -573,7 +613,7 @@
     }
   },
   "noItemsInSharedFolder": {
-    "message": "Δεν υπάρχουν στοιχεία στο $VAULT_NAME$",
+    "message": "Δεν υπάρχουν στοιχεία στη θυρίδα «$VAULT_NAME$»",
     "placeholders": {
       "vault_name": {
         "content": "$1",
@@ -663,6 +703,10 @@
   },
   "resetSearch": {
     "message": "Επαναφορά αναζήτησης"
+  },
+  "clearSearchTooltip": {
+    "message": "Clear by clicking here or pressing Esc.",
+    "description": "Tooltip on the button that clears the search field. \"Esc\" is the Escape key on the keyboard — use the abbreviation printed on local keyboards."
   },
   "archiveNoun": {
     "message": "Αρχειοθήκη",
@@ -756,7 +800,7 @@
     "message": "Κωδικός πρόσβασης"
   },
   "totp": {
-    "message": "Μυστικό αυθεντικοποίησης"
+    "message": "Μυστικό ελέγχου ταυτότητας"
   },
   "passphrase": {
     "message": "Φράση πρόσβασης"
@@ -801,7 +845,7 @@
     "message": "Άνοιγμα ιστοτόπου"
   },
   "launchWebsiteForName": {
-    "message": "Άνοιγμα ιστότοπου για $ITEMNAME$",
+    "message": "Άνοιγμα ιστοτόπου για το «$ITEMNAME$»",
     "placeholders": {
       "itemname": {
         "content": "$1",
@@ -825,7 +869,7 @@
     "message": "Επιλογές ξεκλειδώματος"
   },
   "unlockMethodNeeded": {
-    "message": "Ορίστε μία μέθοδο ξεκλειδώματος στις Ρυθμίσεις"
+    "message": "Ορίστε μια μέθοδο ξεκλειδώματος στις Ρυθμίσεις"
   },
   "sessionTimeoutHeader": {
     "message": "Χρονικό όριο λήξης συνεδρίας"
@@ -853,7 +897,7 @@
     "message": "Λήψη"
   },
   "browserNotSupportClipboard": {
-    "message": "Το πρόγραμμα περιήγησης ιστού δεν υποστηρίζει εύκολη αντιγραφή πρόχειρου. Αντιγράψτε το με το χέρι αντ'αυτού."
+    "message": "Το πρόγραμμα περιήγησης ιστού δεν υποστηρίζει εύκολη αντιγραφή πρόχειρου. Αντιγράψτε το χειροκίνητα."
   },
   "verifyYourIdentity": {
     "message": "Επαλήθευση ταυτότητας"
@@ -974,19 +1018,19 @@
     "message": "Κύριος κωδικός πρόσβασης"
   },
   "masterPassImportant": {
-    "message": "Ο κύριος κωδικός πρόσβασής σας δεν μπορεί να ανακτηθεί αν τον ξεχάσετε!"
+    "message": "Δεν είναι δυνατή η ανάκτηση του κύριου κωδικού πρόσβασής σας αν τον ξεχάσετε!"
   },
   "masterPassHintLabel": {
     "message": "Υπόδειξη κύριου κωδικού πρόσβασης"
   },
   "errorOccurred": {
-    "message": "Παρουσιάστηκε σφάλμα"
+    "message": "Προέκυψε σφάλμα"
   },
   "emailRequired": {
-    "message": "Απαιτείται διεύθυνση ηλ. ταχυδρομείου."
+    "message": "Απαιτείται διεύθυνση email."
   },
   "invalidEmail": {
-    "message": "Μη έγκυρη διεύθυνση ηλ. ταχυδρομείου."
+    "message": "Μη έγκυρη διεύθυνση email."
   },
   "masterPasswordRequired": {
     "message": "Απαιτείται κύριος κωδικός πρόσβασης."
@@ -995,7 +1039,7 @@
     "message": "Απαιτείται ξανά ο κύριος κωδικός πρόσβασης."
   },
   "masterPasswordMinlength": {
-    "message": "Ο κύριος κωδικός πρόσβασης πρέπει να έχει τουλάχιστον $VALUE$ χαρακτήρες μήκος.",
+    "message": "Ο κύριος κωδικός πρόσβασης πρέπει να περιέχει τουλάχιστον $VALUE$ χαρακτήρες.",
     "description": "The Master Password must be at least a specific number of characters long.",
     "placeholders": {
       "value": {
@@ -1005,10 +1049,10 @@
     }
   },
   "masterPassDoesntMatch": {
-    "message": "Η επιβεβαίωση κύριου κωδικού δεν ταιριάζει."
+    "message": "Η επιβεβαίωση του κύριου κωδικού πρόσβασης δεν ταιριάζει."
   },
   "newAccountCreated": {
-    "message": "Ο λογαριασμός σας έχει δημιουργηθεί! Τώρα μπορείτε να συνδεθείτε."
+    "message": "Ο νέος σας λογαριασμός έχει δημιουργηθεί! Μπορείτε τώρα να συνδεθείτε."
   },
   "newAccountCreated2": {
     "message": "Ο νέος σας λογαριασμός έχει δημιουργηθεί!"
@@ -1023,13 +1067,13 @@
     "message": "Μπορείτε να κλείσετε αυτό το παράθυρο"
   },
   "masterPassSent": {
-    "message": "Σας στείλαμε ένα email με την υπόδειξη του κύριου κωδικού."
+    "message": "Σας στείλαμε ένα email με την υπόδειξη του κύριου κωδικού πρόσβασης."
   },
   "verificationCodeRequired": {
     "message": "Απαιτείται ο κωδικός επαλήθευσης."
   },
   "webauthnCancelOrTimeout": {
-    "message": "Η αυθεντικοποίηση ακυρώθηκε ή διήρκησε πολύ ώρα. Παρακαλώ προσπαθήστε ξανά."
+    "message": "Ο έλεγχος ταυτότητας ακυρώθηκε ή διήρκησε πολλή ώρα. Δοκιμάστε ξανά."
   },
   "invalidVerificationCode": {
     "message": "Μη έγκυρος κωδικός επαλήθευσης"
@@ -1038,7 +1082,7 @@
     "message": "Μη έγκυρο email ή κωδικός επαλήθευσης"
   },
   "valueCopied": {
-    "message": "$VALUE$ αντιγράφηκε",
+    "message": "Το στοιχείο «$VALUE$» αντιγράφηκε",
     "description": "Value has been copied to the clipboard.",
     "placeholders": {
       "value": {
@@ -1048,16 +1092,16 @@
     }
   },
   "autofillError": {
-    "message": "Δεν είναι δυνατή η αυτόματη συμπλήρωση του επιλεγμένου αντικειμένου σ' αυτήν τη σελίδα. Αντιγράψτε και επικολλήστε τις πληροφορίες."
+    "message": "Δεν είναι δυνατή η αυτόματη συμπλήρωση του επιλεγμένου στοιχείου σε αυτήν τη σελίδα. Αντιγράψτε και επικολλήστε τις πληροφορίες."
   },
   "totpCaptureError": {
     "message": "Αδυναμία σάρωσης του κωδικού QR από την τρέχουσα ιστοσελίδα"
   },
   "totpCaptureSuccess": {
-    "message": "Το κλειδι αυθεντικοποίησης προστέθηκε"
+    "message": "Το κλειδί ελέγχου ταυτότητας προστέθηκε"
   },
   "totpCapture": {
-    "message": "Σάρωση κωδικού QR αυθεντικοποιητή από την τρέχουσα ιστοσελίδα"
+    "message": "Σάρωση κωδικού QR ελέγχου ταυτότητας από την τρέχουσα ιστοσελίδα"
   },
   "totpHelperTitle": {
     "message": "Κάντε την επαλήθευση δύο βημάτων απρόσκοπτη"
@@ -1066,13 +1110,13 @@
     "message": "Το Bitwarden μπορεί να αποθηκεύσει και να συμπληρώσει τους κωδικούς επαλήθευσης 2 βημάτων. Αντιγράψτε και επικολλήστε το κλειδί σε αυτό το πεδίο."
   },
   "totpHelperWithCapture": {
-    "message": "Το Bitwarden μπορεί να αποθηκεύσει και να συμπληρώσει τους κωδικούς επαλήθευσης 2 βημάτων. Επιλέξτε το εικονίδιο της κάμερας για λήψη στιγμιότυπου του κωδικού QR του αυθεντικοποιητή αυτής της ιστοσελίδας, ή αντιγράψτε και επικολλήστε το κλειδί σε αυτό το πεδίο."
+    "message": "Το Bitwarden μπορεί να αποθηκεύει και να συμπληρώνει κωδικούς επαλήθευσης δύο βημάτων. Επιλέξτε το εικονίδιο κάμερας για να δημιουργήσετε ένα στιγμιότυπο του κωδικού QR ελέγχου ταυτότητας αυτού του ιστοτόπου ή αντιγράψτε και επικολλήστε το κλειδί σε αυτό το πεδίο."
   },
   "learnMoreAboutAuthenticators": {
-    "message": "Μάθετε περισσότερα για της εφαρμογές αυθεντικοποίησης"
+    "message": "Μάθετε περισσότερα για τις εφαρμογές ελέγχου ταυτότητας"
   },
   "copyTOTP": {
-    "message": "Αντιγραφή κλειδιού Αυθεντικοποιητή (TOTP)"
+    "message": "Αντιγραφή κλειδιού ελέγχου ταυτότητας (TOTP)"
   },
   "loggedOut": {
     "message": "Αποσυνδεθήκατε"
@@ -1081,7 +1125,7 @@
     "message": "Έχετε αποσυνδεθεί από τον λογαριασμό σας."
   },
   "loginExpired": {
-    "message": "Η περίοδος σύνδεσης σας έχει λήξει."
+    "message": "Η συνεδρία σύνδεσής σας έχει λήξει."
   },
   "logIn": {
     "message": "Σύνδεση"
@@ -1090,13 +1134,13 @@
     "message": "Σύνδεση"
   },
   "enterTheCodeSentToYourEmail": {
-    "message": "Εισάγετε τον κωδικό που στάλθηκε στο email σας"
+    "message": "Εισαγάγετε τον κωδικό που στάλθηκε στο email σας"
   },
   "enterTheCodeFromYourAuthenticatorApp": {
-    "message": "Εισαγάγετε τον κωδικό μιας χρήσης από την εφαρμογή αυθεντικοποίησης"
+    "message": "Εισαγάγετε τον κωδικό από την εφαρμογή ελέγχου ταυτότητας"
   },
   "pressYourYubiKeyToAuthenticate": {
-    "message": "Πιέστε το YubiKey σας για ταυτοποίηση"
+    "message": "Πατήστε το YubiKey σας για έλεγχο ταυτότητας"
   },
   "duoTwoFactorRequiredPageSubtitle": {
     "message": "Απαιτείται σύνδεση Duo δύο βημάτων για το λογαριασμό σας. Ακολουθήστε τα παρακάτω βήματα για να ολοκληρώσετε τη σύνδεση."
@@ -1114,13 +1158,13 @@
     "message": "Ο σύνδεσμος έληξε"
   },
   "pleaseRestartRegistrationOrTryLoggingIn": {
-    "message": "Παρακαλούμε επανακκινήστε την εγγραφή ή δοκιμάστε να συνδεθείτε."
+    "message": "Επανακκινήστε τη διαδικασία εγγραφής ή δοκιμάστε να συνδεθείτε."
   },
   "youMayAlreadyHaveAnAccount": {
     "message": "Ενδέχεται να διαθέτετε ήδη λογαριασμό"
   },
   "logOutConfirmation": {
-    "message": "Είστε βέβαιοι ότι θέλετε να αποσυνδεθείτε;"
+    "message": "Θέλετε σίγουρα να αποσυνδεθείτε;"
   },
   "yes": {
     "message": "Ναι"
@@ -1138,7 +1182,7 @@
     "message": "Τοποθεσία"
   },
   "unexpectedError": {
-    "message": "Παρουσιάστηκε ένα μη αναμενόμενο σφάλμα."
+    "message": "Προέκυψε μη αναμενόμενο σφάλμα."
   },
   "nameRequired": {
     "message": "Απαιτείται όνομα."
@@ -1153,7 +1197,7 @@
     "message": "Εισαγάγετε ένα όνομα."
   },
   "twoStepLoginConfirmation": {
-    "message": "Η σύνδεση δύο βημάτων καθιστά πιο ασφαλή τον λογαριασμό σας, απαιτώντας να επαληθεύσετε τη συνδεσή σας με μια άλλη συσκευή, όπως ένα κλειδί ασφαλείας, μία εφαρμογή επαλήθευσης, ένα μήνυμα SMS, μία τηλεφωνική κλήση ή ένα μήνυμα ηλ. ταχυδρομείου. Μπορείτε να ενεργοποιήσετε τη σύνδεση δύο βημάτων στο διαδικτυακό θυσαυ/κιο bitwarden.com. Θέλετε να επισκεφθείτε την ιστοσελίδα τώρα;"
+    "message": "Η σύνδεση δύο βημάτων καθιστά πιο ασφαλή τον λογαριασμό σας, απαιτώντας την επαλήθευση της σύνδεσής σας με μια άλλη συσκευή, όπως ένα κλειδί ασφαλείας, μια εφαρμογή ελέγχου ταυτότητας, ένα μήνυμα SMS, μια τηλεφωνική κλήση ή ένα email. Μπορείτε να ενεργοποιήσετε τη σύνδεση δύο βημάτων στη διαδικτυακή θυρίδα του bitwarden.com. Θέλετε να επισκεφθείτε τον ιστότοπο τώρα;"
   },
   "twoStepLoginConfirmationContent": {
     "message": "Κάντε τον λογαριασμό σας πιο ασφαλή με τη ρύθμιση της σύνδεσης δύο βημάτων στη διαδικτυακή εφαρμογή του Bitwarden."
@@ -1165,7 +1209,7 @@
     "message": "Ο φάκελος αποθηκεύτηκε"
   },
   "deleteFolderConfirmation": {
-    "message": "Είστε βέβαιοι ότι θέλετε να διαγράψετε αυτόν το φάκελο;"
+    "message": "Θέλετε σίγουρα να διαγράψετε αυτόν τον φάκελο;"
   },
   "deletedFolder": {
     "message": "Ο φάκελος διαγράφηκε"
@@ -1174,7 +1218,7 @@
     "message": "Οδηγός εκμάθησης"
   },
   "gettingStartedTutorialVideo": {
-    "message": "Παρακολουθήστε τον οδηγό εκμάθησης μας, για να μάθετε πώς μπορείτε να αξιοποιήσετε στο έπακρο την επέκταση του προγράμματος περιήγησης."
+    "message": "Παρακολουθήστε τον οδηγό εκμάθησης για να μάθετε πώς μπορείτε να αξιοποιήσετε στο έπακρο την επέκταση του προγράμματος περιήγησης."
   },
   "syncingComplete": {
     "message": "Ο συγχρονισμός ολοκληρώθηκε"
@@ -1233,6 +1277,12 @@
   "deletedItem": {
     "message": "Το στοιχείο μετακινήθηκε στον κάδο"
   },
+  "deleteItemError": {
+    "message": "Δεν ήταν δυνατή η διαγραφή του στοιχείου."
+  },
+  "restrictedItemChangeRefused": {
+    "message": "Αυτό το στοιχείο υπόκειται σε περιορισμούς. Η αλλαγή σας δεν αποθηκεύτηκε."
+  },
   "overwritePassword": {
     "message": "Αντικατάσταση κωδικού πρόσβασης"
   },
@@ -1268,16 +1318,16 @@
     "message": "Ερώτηση για προσθήκη ενός στοιχείου αν δεν εντοπιστεί κάποιο στη θυρίδα σας."
   },
   "addLoginNotificationDescAlt": {
-    "message": "Ζητήστε να προσθέσετε ένα αντικείμενο αν δε βρεθεί στο θησαυ/κιό σας. Ισχύει για όλους τους συνδεδεμένους λογαριασμούς."
+    "message": "Ερώτηση για προσθήκη ενός στοιχείου αν δεν εντοπιστεί κάποιο στη θυρίδα σας. Ισχύει για όλους τους συνδεδεμένους λογαριασμούς."
   },
   "showCardsInVaultViewV2": {
     "message": "Εμφάνιση καρτών ως προτάσεων αυτόματης συμπλήρωσης στην προβολή θυρίδας"
   },
   "showCardsCurrentTab": {
-    "message": "Εμφάνιση καρτών στη σελίδα Καρτέλας"
+    "message": "Εμφάνιση καρτών στη σελίδα καρτέλας"
   },
   "showCardsCurrentTabDesc": {
-    "message": "Εμφάνισε τα αντικείμενα κάρτες στη σελίδα Καρτέλα για εύκολη αυτόματη συμπλήρωση."
+    "message": "Παράθεση των στοιχείων καρτών στη σελίδα καρτέλας για εύκολη αυτόματη συμπλήρωση."
   },
   "showIdentitiesInVaultViewV2": {
     "message": "Εμφάνιση ταυτοτήτων ως προτάσεων αυτόματης συμπλήρωσης στην προβολή θυρίδας"
@@ -1289,7 +1339,7 @@
     "message": "Λίστα στοιχείων ταυτότητας στη σελίδα Καρτέλας για εύκολη αυτόματη συμπλήρωση."
   },
   "clickToAutofillOnVault": {
-    "message": "Κάντε κλικ στα αντικείμενα για αυτόματη συμπλήρωση στην προβολή Θησαυ/κίου"
+    "message": "Κάντε κλικ στα στοιχεία για αυτόματη συμπλήρωση στην προβολή θυρίδας"
   },
   "clearClipboard": {
     "message": "Εκκαθάριση προχείρου",
@@ -1315,7 +1365,7 @@
     "message": "Αποθήκευση"
   },
   "notificationViewAria": {
-    "message": "Προβολή $ITEMNAME$, ανοίγει σε νέο παράθυρο",
+    "message": "Προβολή του «$ITEMNAME$», ανοίγει σε νέο παράθυρο",
     "placeholders": {
       "itemName": {
         "content": "$1"
@@ -1353,7 +1403,7 @@
     "description": "Shown to user after item is updated."
   },
   "selectItemAriaLabel": {
-    "message": "Επιλογή $ITEMTYPE$, $ITEMNAME$",
+    "message": "Επιλογή στοιχείου $ITEMTYPE$, $ITEMNAME$",
     "description": "Used by screen readers. $1 is the item type (like vault or folder), $2 is the selected item name.",
     "placeholders": {
       "itemType": {
@@ -1393,7 +1443,7 @@
     "description": "Message displayed when login details are successfully updated."
   },
   "loginUpdateTaskSuccess": {
-    "message": "Μπράβο! Κάνατε τα βήματα για να κάνετε εσάς και τον οργανισμό $ORGANIZATION$ πιο ασφαλείς.",
+    "message": "Μπράβο! Ακολουθήσατε τα βήματα για να κάνετε εσάς και τον οργανισμό $ORGANIZATION$ πιο ασφαλείς.",
     "placeholders": {
       "organization": {
         "content": "$1"
@@ -1402,7 +1452,7 @@
     "description": "Shown to user after login is updated."
   },
   "loginUpdateTaskSuccessAdditional": {
-    "message": "Ευχαριστούμε που κάνατε τον οργανισμό $ORGANIZATION$ πιο ασφαλή. Έχετε $TASK_COUNT$ ακόμη κωδικούς πρόσβασης για ενημέρωση.",
+    "message": "Ευχαριστούμε που κάνατε τον οργανισμό $ORGANIZATION$ πιο ασφαλή. Έχετε να ενημερώσετε $TASK_COUNT$ ακόμη κωδικούς πρόσβασης.",
     "placeholders": {
       "organization": {
         "content": "$1"
@@ -1505,7 +1555,7 @@
     "message": "Θέμα"
   },
   "themeDesc": {
-    "message": "Αλλαγή χρώματος θέματος εφαρμογής."
+    "message": "Αλλαγή του χρωματικού θέματος της εφαρμογής."
   },
   "themeDescAlt": {
     "message": "Αλλαγή του χρωματικού θέματος της εφαρμογής. Ισχύει για όλους τους συνδεδεμένους λογαριασμούς."
@@ -1540,6 +1590,9 @@
   "importSourceBreadcrumb": {
     "message": "Επιλογή προέλευσης"
   },
+  "importData": {
+    "message": "Εισαγωγή δεδομένων"
+  },
   "importSourceSelectTitle": {
     "message": "Επιλέξτε την προέλευσή σας"
   },
@@ -1571,6 +1624,167 @@
       }
     }
   },
+  "selectVault": {
+    "message": "Επιλογή θυρίδας",
+    "description": "Progress label of the import step where the user picks which vault to import into."
+  },
+  "selectLocation": {
+    "message": "Επιλογή τοποθεσίας",
+    "description": "Progress label of the import step where the user picks where to import to. Used instead of 'Select vault' when a My items card is offered."
+  },
+  "selectAVaultTitle": {
+    "message": "Επιλογή θυρίδας"
+  },
+  "selectALocationTitle": {
+    "message": "Επιλογή τοποθεσίας"
+  },
+  "importDestinationDescription": {
+    "message": "Επιλέξτε πού θα εισαχθούν αυτά τα στοιχεία."
+  },
+  "importMyItemsOption": {
+    "message": "Τα στοιχεία μου",
+    "description": "Card title for the user's own collection inside an organization that centralizes ownership."
+  },
+  "importVisibleOnlyToYou": {
+    "message": "Visible only to you"
+  },
+  "importMyItemsOwnedBy": {
+    "message": "Owned by $ORGANIZATION$, but visible only to you",
+    "placeholders": {
+      "organization": {
+        "content": "$1",
+        "example": "Acme Co"
+      }
+    }
+  },
+  "importOrganizationVault": {
+    "message": "Θυρίδα οργανισμού"
+  },
+  "importSharedWithOnePerson": {
+    "message": "Shared with one person"
+  },
+  "importFamilyVault": {
+    "message": "Οικογενειακή θυρίδα"
+  },
+  "importMoveAllItemsIntoSharedFolderA": {
+    "message": "Move all items into a $ORGANIZATION$ shared folder",
+    "description": "Checkbox label. Used when the organization name starts with a consonant; the 'An' variant is used for vowels.",
+    "placeholders": {
+      "organization": {
+        "content": "$1",
+        "example": "Acme Co"
+      }
+    }
+  },
+  "importMoveAllItemsIntoSharedFolderAn": {
+    "message": "Move all items into an $ORGANIZATION$ shared folder",
+    "description": "Checkbox label. Used when the organization name starts with a vowel; the 'A' variant is used for consonants.",
+    "placeholders": {
+      "organization": {
+        "content": "$1",
+        "example": "Acme Co"
+      }
+    }
+  },
+  "importSharedFolderHint": {
+    "message": "Move everything to a parent folder, the nested folder structure will be maintained."
+  },
+  "importSharedFolderRequired": {
+    "message": "Απαιτείται κοινόχρηστος φάκελος."
+  },
+  "importIntoOrganization": {
+    "message": "Items will be imported into $ORGANIZATION$.",
+    "placeholders": {
+      "organization": {
+        "content": "$1",
+        "example": "Acme Co"
+      }
+    }
+  },
+  "importMoveAllItemsIntoSharedFolder": {
+    "message": "Move all items into a shared folder"
+  },
+  "importNoSharedFoldersForOrg": {
+    "message": "Items can't be imported into $ORGANIZATION$ without a shared folder, and you don't manage any in it. Choose another location.",
+    "placeholders": {
+      "organization": {
+        "content": "$1",
+        "example": "Acme Co"
+      }
+    }
+  },
+  "importItemsCount": {
+    "message": "Εισαγωγή $COUNT$ στοιχείων",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "74"
+      }
+    }
+  },
+  "importItemsSingular": {
+    "message": "Εισαγωγή 1 στοιχείου"
+  },
+  "importToOrganization": {
+    "message": "Εισαγωγή στο $ORGANIZATION$",
+    "placeholders": {
+      "organization": {
+        "content": "$1",
+        "example": "Acme Co"
+      }
+    }
+  },
+  "importDataMayBeShared": {
+    "message": "Your data may be shared with members of this organization."
+  },
+  "importItemTypesRestricted": {
+    "message": "Ο οργανισμός $ORGANIZATION$ δεν σας επιτρέπει να εισάγετε $ITEM_TYPES$. Εάν περιλαμβάνονται στα στοιχεία προς εισαγωγή, θα παραλειφθούν.",
+    "placeholders": {
+      "organization": {
+        "content": "$1",
+        "example": "Acme Co"
+      },
+      "item_types": {
+        "content": "$2",
+        "example": "cards and passports"
+      }
+    }
+  },
+  "importRestrictedTypeLogin": {
+    "message": "συνδέσεις",
+    "description": "Lowercase plural, used inside a sentence listing the item types an organization doesn't allow."
+  },
+  "importRestrictedTypeSecureNote": {
+    "message": "ασφαλείς σημειώσεις",
+    "description": "Lowercase plural, used inside a sentence listing the item types an organization doesn't allow."
+  },
+  "importRestrictedTypeCard": {
+    "message": "κάρτες",
+    "description": "Lowercase plural, used inside a sentence listing the item types an organization doesn't allow."
+  },
+  "importRestrictedTypeIdentity": {
+    "message": "ταυτότητες",
+    "description": "Lowercase plural, used inside a sentence listing the item types an organization doesn't allow."
+  },
+  "importRestrictedTypeSshKey": {
+    "message": "κλειδιά SSH",
+    "description": "Lowercase plural, used inside a sentence listing the item types an organization doesn't allow."
+  },
+  "importRestrictedTypeBankAccount": {
+    "message": "τραπεζικούς λογαριασμούς",
+    "description": "Lowercase plural, used inside a sentence listing the item types an organization doesn't allow."
+  },
+  "importRestrictedTypeDriversLicense": {
+    "message": "άδειες οδήγησης",
+    "description": "Lowercase plural, used inside a sentence listing the item types an organization doesn't allow."
+  },
+  "importRestrictedTypePassport": {
+    "message": "διαβατήρια",
+    "description": "Lowercase plural, used inside a sentence listing the item types an organization doesn't allow."
+  },
+  "goToAccessIntelligence": {
+    "message": "Go to Access Intelligence"
+  },
   "importItems": {
     "message": "Εισαγωγή στοιχείων"
   },
@@ -1599,7 +1813,7 @@
     "message": "Περιορισμένο στον λογαριασμό"
   },
   "filePasswordConfirmationMismatch": {
-    "message": "Ο «Κωδικός πρόσβασης αρχείου» και η «Επιβεβαίωση κωδικού πρόσβασης αρχείου» δεν ταιριάζουν."
+    "message": "Τα πεδία «Κωδικός πρόσβασης αρχείου» και «Επιβεβαίωση κωδικού πρόσβασης αρχείου» δεν ταυτίζονται."
   },
   "warning": {
     "message": "ΠΡΟΕΙΔΟΠΟΙΗΣΗ",
@@ -1613,13 +1827,13 @@
     "message": "Επιβεβαίωση εξαγωγής θυρίδας"
   },
   "exportUnencryptedWarningDesc": {
-    "message": "Αυτή η εξαγωγή περιέχει τα δεδομένα του θησαυροφυλακίου σας σε μη κρυπτογραφημένη μορφή. Δεν πρέπει να αποθηκεύετε ή να στέλνετε το εξαγόμενο αρχείο μέσω μη ασφαλών καναλιών (όπως email). Διαγράψτε το αμέσως μόλις τελειώσετε τη χρήση του."
+    "message": "Αυτή η εξαγωγή περιέχει τα δεδομένα της θυρίδας σας σε μη κρυπτογραφημένη μορφή. Δεν πρέπει να αποθηκεύετε ή να στέλνετε το αρχείο μέσω μη ασφαλών καναλιών (όπως email). Διαγράψτε το αμέσως μόλις τελειώσετε με τη χρήση του."
   },
   "encExportKeyWarningDesc": {
     "message": "Αυτή η εξαγωγή κρυπτογραφεί τα δεδομένα σας χρησιμοποιώντας το κλειδί κρυπτογράφησης του λογαριασμού σας. Εάν ποτέ περιστρέψετε το κλειδί κρυπτογράφησης του λογαριασμού σας, θα πρέπει να κάνετε εξαγωγή ξανά, καθώς δεν θα μπορείτε να αποκρυπτογραφήσετε αυτό το αρχείο εξαγωγής."
   },
   "encExportAccountWarningDesc": {
-    "message": "Τα κλειδιά κρυπτογράφησης λογαριασμού είναι μοναδικά για κάθε λογαριασμό χρήστη Bitwarden, οπότε δεν μπορείτε να εισάγετε μια κρυπτογραφημένη εξαγωγή σε διαφορετικό λογαριασμό."
+    "message": "Τα κλειδιά κρυπτογράφησης του λογαριασμού είναι μοναδικά για κάθε λογαριασμό χρήστη του Bitwarden, επομένως δεν μπορείτε να εισάγετε μια κρυπτογραφημένη εξαγωγή σε διαφορετικό λογαριασμό."
   },
   "exportMasterPassword": {
     "message": "Πληκτρολογήστε τον κύριο κωδικό πρόσβασής σας για εξαγωγή των δεδομένων της θυρίδας σας."
@@ -1641,9 +1855,6 @@
   },
   "addSharedFolder": {
     "message": "Προσθήκη κοινόχρηστου φακέλου"
-  },
-  "newSharedFolder": {
-    "message": "Νέος κοινόχρηστος φάκελος"
   },
   "bitwardenForBusinessPageDesc": {
     "message": "Το Bitwarden για επιχειρήσεις σάς επιτρέπει να μοιράζεστε τα στοιχεία της θυρίδας σας με άλλους χρήστες μέσω ενός οργανισμού. Μάθετε περισσότερα στον ιστότοπο bitwarden.com."
@@ -1677,7 +1888,7 @@
     "message": "Ενημέρωση ρυθμίσεων κρυπτογράφησης"
   },
   "updateEncryptionSettingsDesc": {
-    "message": "Οι νέες προτεινόμενες ρυθμίσεις κρυπτογράφησης θα βελτιώσουν την ασφάλεια του λογαριασμού σας. Εισάγετε τον κύριο κωδικό πρόσβασής σας για ενημέρωση τώρα."
+    "message": "Οι νέες προτεινόμενες ρυθμίσεις κρυπτογράφησης θα βελτιώσουν την ασφάλεια του λογαριασμού σας. Εισαγάγετε τον κύριο κωδικό πρόσβασής σας για να τις ενημερώσετε τώρα."
   },
   "confirmIdentityToContinue": {
     "message": "Επιβεβαιώστε την ταυτότητά σας για να συνεχίσετε"
@@ -1692,7 +1903,7 @@
     "message": "Αργότερα"
   },
   "authenticatorKeyTotp": {
-    "message": "Κλειδί επαλήθευσης (TOTP)"
+    "message": "Κλειδί ελέγχου ταυτότητας (TOTP)"
   },
   "verificationCodeTotp": {
     "message": "Κωδικός επαλήθευσης (TOTP)"
@@ -1760,6 +1971,27 @@
   "selectFile": {
     "message": "Επιλέξτε αρχείο"
   },
+  "selectFileUnsupportedType": {
+    "message": "Αυτός ο τύπος αρχείου δεν είναι αποδεκτός για τη συγκεκριμένη προέλευση. Επιλέξτε ένα άλλο αρχείο"
+  },
+  "pasteContentRequired": {
+    "message": "Paste the exported content"
+  },
+  "fileTypeNotSupported": {
+    "message": "This file type isn't supported. Select a $TYPES$ file",
+    "placeholders": {
+      "types": {
+        "content": "$1",
+        "example": ".json, .csv, or .1pux"
+      }
+    }
+  },
+  "pasteContentFormatMismatch": {
+    "message": "The pasted content doesn't match the selected format"
+  },
+  "errorReadingFile": {
+    "message": "The selected file could not be read"
+  },
   "itemsTransferred": {
     "message": "Μεταβιβασθέντα στοιχεία"
   },
@@ -1770,7 +2002,7 @@
     "message": "Μη διαθέσιμη λειτουργία"
   },
   "legacyEncryptionUnsupported": {
-    "message": "Η παλαιού τύπου κρυπτογράφηση δεν υποστηρίζεται πλέον. Επικοινωνήστε με την υποστήριξη για να ανακτήσετε το λογαριασμό σας."
+    "message": "Η κρυπτογράφηση παλαιού τύπου δεν υποστηρίζεται πλέον. Επικοινωνήστε με την υποστήριξη για να ανακτήσετε τον λογαριασμό σας."
   },
   "premiumMembership": {
     "message": "Συνδρομή Premium"
@@ -1806,7 +2038,7 @@
     "message": "Η Premium συνδρομή σας τελείωσε."
   },
   "archivePremiumRestart": {
-    "message": "Για να ξανα-αποκτήσετε πρόσβαση στην αρχειοθήκη σας, επανεκκινήστε τη Premium συνδρομή σας. Αν επεξεργαστείτε λεπτομέρειες ενός αρχειοθετημένου στοιχείου πριν την επανεκκίνηση, αυτό θα μεταφερθεί πίσω στο θησαυροφυλάκιο σας."
+    "message": "Για να αποκτήσετε ξανά πρόσβαση στην αρχειοθήκη σας, εγγραφείτε ξανά στην έκδοση Premium. Εάν επεξεργαστείτε τις λεπτομέρειες ενός αρχειοθετημένου στοιχείου πριν από την επανεγγραφή, αυτό θα επιστρέψει στη θυρίδα σας."
   },
   "restartPremium": {
     "message": "Επανεκκίνηση Premium"
@@ -1818,7 +2050,7 @@
     "message": "Γεννήτρια κωδικού επαλήθευσης TOTP (2FA) για συνδέσεις στο θησαυροφυλάκιό σας."
   },
   "premiumSignUpSupport": {
-    "message": "Υποστήριξη πελατών κατά προτεραιότητα."
+    "message": "Προτεραιότητα υποστήριξης πελατών."
   },
   "premiumSignUpFuture": {
     "message": "Όλες οι μελλοντικές λειτουργίες Premium. Περισσότερα έρχονται σύντομα!"
@@ -1830,7 +2062,7 @@
     "message": "Μπορείτε να αγοράσετε το Premium από τις ρυθμίσεις του λογαριασμού σας στην διαδικτυακή εφαρμογή Bitwarden."
   },
   "premiumFeatures": {
-    "message": "Αναβαθμίστε σε Premium και λάβετε:"
+    "message": "Αναβαθμίστε στην έκδοση Premium και λάβετε:"
   },
   "premiumPrice": {
     "message": "Όλα αυτά με μόλις $PRICE$/έτος!",
@@ -1857,19 +2089,19 @@
     "message": "Αυτόματη αντιγραφή TOTP"
   },
   "disableAutoTotpCopyDesc": {
-    "message": "Εάν η σύνδεση έχει συνημμένο κάποιο κλειδί επαλήθευσης, ο κωδικός επαλήθευσης TOTP αντιγράφεται αυτόματα στο πρόχειρο κάθε φορά που συμπληρώνετε αυτόματα τα στοιχεία σύνδεσης."
+    "message": "Εάν μια σύνδεση περιέχει κάποιο κλειδί ελέγχου ταυτότητας, να αντιγράφεται αυτόματα ο κωδικός ελέγχου ταυτότητας TOTP στο πρόχειρο κάθε φορά που συμπληρώνετε αυτόματα τα στοιχεία σύνδεσης."
   },
   "enableAutoBiometricsPrompt": {
     "message": "Απαίτηση βιομετρικών στοιχείων κατά την εκκίνηση"
   },
   "authenticationTimeout": {
-    "message": "Χρονικό όριο επαλήθευσης"
+    "message": "Χρονικό όριο ελέγχου ταυτότητας"
   },
   "authenticationSessionTimedOut": {
-    "message": "Λήξη χρονικού ορίου συνεδρίας επαλήθευσης. Παρακαλώ επανεκκινήστε τη διαδικασία σύνδεσης."
+    "message": "Το χρονικό όριο της συνεδρίας ελέγχου ταυτότητας έληξε. Επανεκκινήστε τη διαδικασία σύνδεσης."
   },
   "verificationCodeEmailSent": {
-    "message": "Εστάλη μήνυμα επαλήθευσης στο $EMAIL$.",
+    "message": "Στάλθηκε email επαλήθευσης στο $EMAIL$.",
     "placeholders": {
       "email": {
         "content": "$1",
@@ -1897,13 +2129,13 @@
     "message": "Ταυτοποίηση WebAuthn"
   },
   "readSecurityKey": {
-    "message": "Διάβασε το κλειδί ασφαλείας\n"
+    "message": "Ανάγνωση κλειδιού ασφαλείας"
   },
   "readingPasskeyLoading": {
     "message": "Ανάγνωση κλειδιού πρόσβασης..."
   },
   "passkeyAuthenticationFailed": {
-    "message": "Αποτυχία ταυτοποίησης passkey"
+    "message": "Αποτυχία ταυτοποίησης κλειδιού πρόσβασης"
   },
   "useDifferentLoginMethod": {
     "message": "Χρήση διαφορετικής μεθόδου σύνδεσης"
@@ -1915,10 +2147,10 @@
     "message": "Μη διαθέσιμη σύνδεση"
   },
   "noTwoStepProviders": {
-    "message": "Αυτός ο λογαριασμός έχει ενεργοποιημένη τη σύνδεση σε δύο βήματα, ωστόσο, κανένας από τους καθορισμένους παρόχους δύο βημάτων δεν υποστηρίζεται από αυτό το πρόγραμμα περιήγησης."
+    "message": "Αυτός ο λογαριασμός έχει ενεργοποιημένη τη σύνδεση δύο βημάτων. Ωστόσο, κανένας από τους καθορισμένους παρόχους ταυτοποίησης δύο βημάτων δεν υποστηρίζεται από αυτό το πρόγραμμα περιήγησης."
   },
   "noTwoStepProviders2": {
-    "message": "Παρακαλούμε χρησιμοποιήστε ένα υποστηριζόμενο πρόγραμμα περιήγησης (όπως το Chrome) και/ή προσθέστε επιπλέον ή/και προσθέστε άλλους παρόχους που υποστηρίζονται καλύτερα σε προγράμματα περιήγησης (όπως μια εφαρμογή επαλήθευσης)."
+    "message": "Χρησιμοποιήστε ένα υποστηριζόμενο πρόγραμμα περιήγησης (όπως το Chrome) ή/και προσθέστε επιπλέον παρόχους που υποστηρίζονται καλύτερα σε προγράμματα περιήγησης (όπως μια εφαρμογή ελέγχου ταυτότητας)."
   },
   "twoStepOptions": {
     "message": "Επιλογές σύνδεσης δύο βημάτων"
@@ -1930,10 +2162,10 @@
     "message": "Κωδικός ανάκτησης"
   },
   "authenticatorAppTitle": {
-    "message": "Εφαρμογή αυθεντικοποίησης"
+    "message": "Εφαρμογή ελέγχου ταυτότητας"
   },
   "authenticatorAppDescV2": {
-    "message": "Εισάγετε έναν κωδικό που δημιουργήθηκε από μια εφαρμογή αυθεντικοποίησης όπως το Bitwarden Authenticator.",
+    "message": "Εισαγάγετε έναν κωδικό που δημιουργήθηκε από μια εφαρμογή ελέγχου ταυτότητας, όπως το Bitwarden Authenticator.",
     "description": "'Bitwarden Authenticator' is a product name and should not be translated."
   },
   "yubiKeyTitleV2": {
@@ -1960,7 +2192,7 @@
     "message": "Διεύθυνση email"
   },
   "emailDescV2": {
-    "message": "Εισάγετε τον κωδικό που σας στάλθηκε στο ηλ. ταχυδρομείο."
+    "message": "Εισαγάγετε τον κωδικό που στάλθηκε στο email σας."
   },
   "selfHostedEnvironment": {
     "message": "Αυτοφιλοξενούμενο περιβάλλον"
@@ -2082,7 +2314,7 @@
     "message": "Τρέχων ιστότοπος"
   },
   "autofillAndAddWebsite": {
-    "message": "Αυτόματη συμπλήρωση και προσθήκη αυτού του ιστότοπου"
+    "message": "Αυτόματη συμπλήρωση και προσθήκη ιστοτόπου"
   },
   "autofillWithoutAdding": {
     "message": "Αυτόματη συμπλήρωση χωρίς προσθήκη"
@@ -2109,18 +2341,18 @@
     "message": "Απενεργοποιήστε τις ενσωματωμένες ρυθμίσεις διαχείρισης κωδικών πρόσβασης του προγράμματος περιήγησής σας για να αποφύγετε τυχόν διενέξεις."
   },
   "turnOffBrowserBuiltInPasswordManagerSettingsLink": {
-    "message": "Επεξεργαστείτε τις ρυθμίσεις του περιηγητή."
+    "message": "Επεξεργαστείτε τις ρυθμίσεις του προγράμματος περιήγησης."
   },
   "autofillOverlayVisibilityOff": {
     "message": "Ανενεργό",
     "description": "Overlay setting select option for disabling autofill overlay"
   },
   "autofillOverlayVisibilityOnFieldFocus": {
-    "message": "Όταν το πεδίο είναι επιλεγμένο (σε εστίαση)",
+    "message": "Όταν επιλέγεται το πεδίο (σε εστίαση)",
     "description": "Overlay appearance select option for showing the field on focus of the input element"
   },
   "autofillOverlayVisibilityOnButtonClick": {
-    "message": "Όταν το εικονίδιο αυτόματης συμπλήρωσης είναι επιλεγμένο",
+    "message": "Όταν επιλέγεται το εικονίδιο αυτόματης συμπλήρωσης",
     "description": "Overlay appearance select option for showing the field on click of the overlay icon"
   },
   "enableAutoFillOnPageLoadSectionTitle": {
@@ -2548,42 +2780,6 @@
     "message": "Προσθήκη διαβατηρίου",
     "description": "Header for new passport item type"
   },
-  "newItemHeaderLogin": {
-    "message": "Νέα σύνδεση",
-    "description": "Header for new login item type"
-  },
-  "newItemHeaderCard": {
-    "message": "Νέα κάρτα",
-    "description": "Header for new card item type"
-  },
-  "newItemHeaderIdentity": {
-    "message": "Νέα ταυτότητα",
-    "description": "Header for new identity item type"
-  },
-  "newItemHeaderNote": {
-    "message": "Νέα σημείωση",
-    "description": "Header for new note item type"
-  },
-  "newItemHeaderSecureNote": {
-    "message": "Νέα ασφαλής σημείωση",
-    "description": "Header for new secure note item type"
-  },
-  "newItemHeaderSshKey": {
-    "message": "Νέο κλειδί SSH",
-    "description": "Header for new SSH key item type"
-  },
-  "newItemHeaderBankAccount": {
-    "message": "Νέος τραπεζικός λογαριασμός",
-    "description": "Header for new bank account item type"
-  },
-  "newItemHeaderDriversLicense": {
-    "message": "Νέα άδεια",
-    "description": "Header for new license item type"
-  },
-  "newItemHeaderPassport": {
-    "message": "Νέο διαβατήριο",
-    "description": "Header for new passport item type"
-  },
   "newItemHeaderTextSendV2": {
     "message": "Νέο κείμενο",
     "description": "Header for new text send"
@@ -2591,22 +2787,6 @@
   "newItemHeaderFileSendV2": {
     "message": "Νέο αρχείο",
     "description": "Header for new file send"
-  },
-  "editItemHeaderLogin": {
-    "message": "Επεξεργασία σύνδεσης",
-    "description": "Header for edit login item type"
-  },
-  "editItemHeaderCard": {
-    "message": "Επεξεργασία κάρτας",
-    "description": "Header for edit card item type"
-  },
-  "editItemHeaderIdentity": {
-    "message": "Επεξεργασία ταυτότητας",
-    "description": "Header for edit identity item type"
-  },
-  "editItemHeaderNote": {
-    "message": "Επεξεργασία σημείωσης",
-    "description": "Header for edit note item type"
   },
   "editItemHeaderSecureNote": {
     "message": "Επεξεργασία ασφαλούς σημείωσης",
@@ -2689,7 +2869,7 @@
     "description": "Header for view passport item type"
   },
   "chooseItemToAdd": {
-    "message": "Επιλέξτε στοιχείο για προσθήκη"
+    "message": "Επιλέξτε στοιχείο προς προσθήκη"
   },
   "passwordHistory": {
     "message": "Ιστορικό κωδικών πρόσβασης"
@@ -3007,13 +3187,13 @@
     "description": "ex. Date this password was updated"
   },
   "neverLockWarning": {
-    "message": "Είστε βέβαιοι ότι θέλετε να χρησιμοποιήσετε την επιλογή \"Ποτέ\"; Ο ορισμός των επιλογών κλειδώματος σε \"Ποτέ\" αποθηκεύει το κλειδί κρυπτογράφησης του vault στη συσκευή σας. Εάν χρησιμοποιήσετε αυτήν την επιλογή, θα πρέπει να διασφαλίσετε ότι θα διατηρείτε τη συσκευή σας σωστά προστατευμένη."
+    "message": "Θέλετε σίγουρα να χρησιμοποιήσετε την επιλογή «Ποτέ»; Ο ορισμός των επιλογών κλειδώματος σε «Ποτέ» αποθηκεύει το κλειδί κρυπτογράφησης της θυρίδας στη συσκευή σας. Εάν χρησιμοποιήσετε αυτήν την επιλογή, θα πρέπει να διασφαλίσετε ότι θα διατηρείτε τη συσκευή σας προστατευμένη."
   },
   "noOrganizationsList": {
     "message": "Δεν συμμετέχετε σε κάποιον οργανισμό. Οι οργανισμοί επιτρέπουν την ασφαλή κοινοποίηση στοιχείων με άλλους χρήστες."
   },
   "noCollectionsInList": {
-    "message": "Δεν υπάρχουν στοιχεία για εμφάνιση."
+    "message": "Δεν υπάρχουν συλλογές προς εμφάνιση."
   },
   "ownership": {
     "message": "Ιδιοκτησία"
@@ -3028,6 +3208,30 @@
   "good": {
     "message": "Καλός",
     "description": "ex. A good password. Scale: Weak -> Good -> Strong"
+  },
+  "exposed": {
+    "message": "Exposed",
+    "description": "ex. A password that has been exposed in a data breach."
+  },
+  "passwordExposedInDataBreach": {
+    "message": "Password exposed in data breach.",
+    "description": "Tooltip for the exposed password risk badge on the view login page."
+  },
+  "passwordTooShortOrSimple": {
+    "message": "Password is too short or simple.",
+    "description": "Tooltip for the weak password risk badge on the view login page."
+  },
+  "passwordReusedForSeveralLogins": {
+    "message": "Password reused for several logins.",
+    "description": "Tooltip for the reused password risk badge on the view login page."
+  },
+  "passwordAtRisk": {
+    "message": "At risk",
+    "description": "Label for the risk badge on the view login page when an organization has asked the user to change the password."
+  },
+  "passwordFlaggedByOrganization": {
+    "message": "Your organization asked you to change this password.",
+    "description": "Tooltip for the at-risk badge on the view login page when an organization has asked the user to change the password."
   },
   "weak": {
     "message": "Αδύναμος",
@@ -3189,7 +3393,7 @@
     "message": "Διαθέτετε ήδη λογαριασμό;"
   },
   "vaultTimeoutLogOutConfirmation": {
-    "message": "Η αποσύνδεση θα καταργήσει όλη την πρόσβαση στο vault σας και απαιτεί online έλεγχο ταυτότητας μετά το χρονικό όριο λήξης. Είστε βέβαιοι ότι θέλετε να χρησιμοποιήσετε αυτήν τη ρύθμιση;"
+    "message": "Η αποσύνδεση θα καταργήσει όλη την πρόσβαση στη θυρίδα σας και απαιτεί διαδικτυακό έλεγχο ταυτότητας μετά τη λήξη του χρονικού ορίου. Θέλετε σίγουρα να χρησιμοποιήσετε αυτήν τη ρύθμιση;"
   },
   "vaultTimeoutLogOutConfirmationTitle": {
     "message": "Επιβεβαίωση ενέργειας χρονικού ορίου λήξης"
@@ -3210,7 +3414,7 @@
     "message": "Προειδοποίηση: Αυτή είναι μια μη ασφαλή σελίδα HTTP και οποιαδήποτε πληροφορία υποβάλλετε μπορεί να γίνει ορατή και επεμβάσιμη από άλλους. Αυτή η σύνδεση αποθηκεύτηκε αρχικά σε μια ασφαλή (HTTPS) σελίδα."
   },
   "insecurePageWarningFillPrompt": {
-    "message": "Θέλετε ακόμα να συμπληρώσετε αυτή τη σύνδεση;"
+    "message": "Θέλετε ακόμα να συμπληρώσετε αυτήν τη σύνδεση;"
   },
   "autofillIframeWarning": {
     "message": "Η φόρμα φιλοξενείται από διαφορετικό τομέα (domain) από το λινκ (uri) της αποθηκευμένης σύνδεσης σας (login). Επιλέξτε OK για αυτόματη συμπλήρωση, ή Ακύρωση για να σταματήσετε."
@@ -3300,25 +3504,25 @@
     "message": "Επιλέγοντας αυτό το πλαίσιο, συμφωνείτε με τα εξής:"
   },
   "acceptPoliciesRequired": {
-    "message": "Οι Όροι Παροχής Υπηρεσιών και η Πολιτική Απορρήτου δεν έχουν αναγνωριστεί."
+    "message": "Δεν έχετε αποδεχτεί τους Όρους παροχής υπηρεσιών και την Πολιτική απορρήτου."
   },
   "termsOfService": {
-    "message": "Όροι Χρήσης"
+    "message": "Όροι παροχής υπηρεσιών"
   },
   "privacyPolicy": {
     "message": "Πολιτική απορρήτου"
   },
   "yourNewPasswordCannotBeTheSameAsYourCurrentPassword": {
-    "message": "Ο νέος κωδικός πρόσβασής σας δεν μπορεί να είναι ίδιος με τον τρέχοντα κωδικό πρόσβασής σας."
+    "message": "Ο νέος κωδικός πρόσβασής σας δεν μπορεί να είναι ίδιος με τον τρέχοντα."
   },
   "hintEqualsPassword": {
-    "message": "Η υπόδειξη κωδικού πρόσβασης, δεν μπορεί να είναι η ίδια με τον κωδικό πρόσβασης σας."
+    "message": "Η υπόδειξη κωδικού πρόσβασης δεν μπορεί να είναι ίδια με τον κωδικό πρόσβασής σας."
   },
   "ok": {
     "message": "OK"
   },
   "errorRefreshingAccessToken": {
-    "message": "Σφάλμα Ανανέωσης Διακριτικού Πρόσβασης"
+    "message": "Σφάλμα ανανέωσης διακριτικού πρόσβασης"
   },
   "errorRefreshingAccessTokenDesc": {
     "message": "Δε βρέθηκε κανένα διακριτικό ανανέωσης ή κλειδιά API. Παρακαλώ δοκιμάστε να αποσυνδεθείτε και να συνδεθείτε ξανά."
@@ -3339,16 +3543,16 @@
     "message": "Αδυναμία ενεργοποίησης βιομετρικών στοιχείων"
   },
   "errorEnableBiometricDesc": {
-    "message": "Η ενέργεια ακυρώθηκε από την εφαρμογή επιφάνειας εργασίας"
+    "message": "Η ενέργεια ακυρώθηκε από την εφαρμογή για υπολογιστές"
   },
   "nativeMessagingInvalidEncryptionDesc": {
-    "message": "Η εφαρμογή επιφάνειας εργασίας ακυρώνει το ασφαλές κανάλι επικοινωνίας. Παρακαλώ δοκιμάστε ξανά αυτή τη λειτουργία"
+    "message": "Η εφαρμογή για υπολογιστές ακύρωσε το ασφαλές κανάλι επικοινωνίας. Επαναλάβετε αυτήν την ενέργεια"
   },
   "nativeMessagingInvalidEncryptionTitle": {
-    "message": "Η επικοινωνία επιφάνειας εργασίας διακόπηκε"
+    "message": "Η επικοινωνία με την εφαρμογή για υπολογιστές διακόπηκε"
   },
   "nativeMessagingWrongUserDesc": {
-    "message": "Η εφαρμογή επιφάνειας εργασίας είναι συνδεδεμένη σε διαφορετικό λογαριασμό. Παρακαλώ βεβαιωθείτε ότι και οι δύο εφαρμογές είναι συνδεδεμένες στον ίδιο λογαριασμό."
+    "message": "Η εφαρμογή για υπολογιστές είναι συνδεδεμένη σε διαφορετικό λογαριασμό. Βεβαιωθείτε ότι και οι δύο εφαρμογές είναι συνδεδεμένες στον ίδιο λογαριασμό."
   },
   "nativeMessagingAccountMismatchTitle": {
     "message": "Ασυμφωνία λογαριασμού"
@@ -3366,7 +3570,7 @@
     "message": "Τα βιομετρικά στοιχεία του προγράμματος περιήγησης απαιτούν την ενεργοποίηση της βιομετρικής επιφάνειας εργασίας στις ρυθμίσεις πρώτα."
   },
   "biometricsNotSupportedTitle": {
-    "message": "Δεν υποστηρίζεται η βιομετρική"
+    "message": "Δεν υποστηρίζονται τα βιομετρικά στοιχεία"
   },
   "biometricsNotSupportedDesc": {
     "message": "Τα βιομετρικά στοιχεία του προγράμματος περιήγησης δεν υποστηρίζονται σε αυτήν τη συσκευή."
@@ -3375,7 +3579,7 @@
     "message": "Ο χρήστης κλειδώθηκε ή αποσυνδέθηκε"
   },
   "biometricsNotUnlockedDesc": {
-    "message": "Παρακαλώ ξεκλειδώστε αυτόν τον χρήστη στην εφαρμογή επιφάνειας εργασίας και προσπαθήστε ξανά."
+    "message": "Ξεκλειδώστε αυτόν τον χρήστη στην εφαρμογή για υπολογιστές και δοκιμάστε ξανά."
   },
   "biometricsNotAvailableTitle": {
     "message": "Μη διαθέσιμο βιομετρικό ξεκλείδωμα"
@@ -3387,7 +3591,7 @@
     "message": "Τα βιομετρικά απέτυχαν"
   },
   "biometricsFailedDesc": {
-    "message": "Τα βιομετρικά δεν μπόρεσαν να ολοκληρωθούν, σκεφτείτε να χρησιμοποιήσετε έναν κύριο κωδικό πρόσβασης ή να αποσυνδεθείτε. Αν αυτό εξακολουθεί να συμβαίνει, παρακαλώ επικοινωνήστε με την υποστήριξη της Bitwarden."
+    "message": "Δεν ήταν δυνατή η ολοκλήρωση της επαλήθευσης με βιομετρικά στοιχεία, χρησιμοποιήστε έναν κύριο κωδικό πρόσβασης ή αποσυνδεθείτε. Εάν αυτό εξακολουθεί να συμβαίνει, επικοινωνήστε με την υποστήριξη του Bitwarden."
   },
   "nativeMessagingPermissionErrorTitle": {
     "message": "Δεν παραχωρήθηκε άδεια"
@@ -3405,7 +3609,7 @@
     "message": "Λόγω μιας Πολιτικής Επιχειρήσεων, δεν επιτρέπεται η αποθήκευση στοιχείων στο προσωπικό σας vault. Αλλάξτε την επιλογή Ιδιοκτησίας σε έναν οργανισμό και επιλέξτε από τις διαθέσιμες Συλλογές."
   },
   "personalOwnershipPolicyInEffect": {
-    "message": "Μια πολιτική του οργανισμού, επηρεάζει τις επιλογές ιδιοκτησίας σας."
+    "message": "Μια πολιτική του οργανισμού επηρεάζει τις επιλογές ιδιοκτησίας σας."
   },
   "personalOwnershipPolicyInEffectImports": {
     "message": "Μια οργανωτική πολιτική έχει αποτρέψει την εισαγωγή στοιχείων στο προσωπικό θησαυ/κιο σας."
@@ -3648,8 +3852,35 @@
   "sendTypeFile": {
     "message": "Αρχείο"
   },
+  "item": {
+    "message": "Item"
+  },
+  "sendsCount": {
+    "message": "$COUNT$ Sends",
+    "description": "'Send' is a noun and the name of a feature called 'Bitwarden Send'. It should not be translated.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "oneSendCount": {
+    "message": "1 Send",
+    "description": "'Send' is a noun and the name of a feature called 'Bitwarden Send'. It should not be translated."
+  },
+  "sendsTitleNoItemsV2": {
+    "message": "You have no Sends",
+    "description": "'Send' is a noun and the name of a feature called 'Bitwarden Send'. It should not be translated."
+  },
+  "sendsBodyNoItemsV2": {
+    "message": "Share text or files securely with anyone. Your information will be end-to-end encrypted."
+  },
+  "pendingDeletion": {
+    "message": "Pending deletion"
+  },
   "allSends": {
-    "message": "Όλα τα Sends",
+    "message": "Όλα τα Send",
     "description": "'Send' is a noun and the name of a feature called 'Bitwarden Send'. It should not be translated."
   },
   "maxAccessCountReached": {
@@ -3663,7 +3894,7 @@
     "message": "Έληξε"
   },
   "passwordProtected": {
-    "message": "Προστατευμένο με κωδικό"
+    "message": "Προστατευμένο με κωδικό πρόσβασης"
   },
   "copyLink": {
     "message": "Αντιγραφή συνδέσμου"
@@ -3672,14 +3903,14 @@
     "message": "Αντιγραφή συνδέσμου Send",
     "description": "'Send' is a noun and the name of a feature called 'Bitwarden Send'. It should not be translated."
   },
-  "removePassword": {
-    "message": "Αφαίρεση κωδικού πρόσβασης"
+  "removeAuth": {
+    "message": "Κατάργηση κωδικού πρόσβασης ή επαλήθευσης email"
   },
   "delete": {
     "message": "Διαγραφή"
   },
-  "removedPassword": {
-    "message": "Ο κωδικός πρόσβασης αφαιρέθηκε"
+  "removedAuth": {
+    "message": "Ο κωδικός πρόσβασης ή η επαλήθευση email καταργήθηκε"
   },
   "deletedSend": {
     "message": "Το Send διαγράφηκε",
@@ -3692,15 +3923,35 @@
   "disabled": {
     "message": "Απενεργοποιημένο"
   },
-  "removePasswordConfirmation": {
-    "message": "Είστε βέβαιοι ότι θέλετε να καταργήσετε τον κωδικό πρόσβασης;"
+  "removeAuthConfirmation": {
+    "message": "Θέλετε σίγουρα να καταργήσετε την απαίτηση κωδικού πρόσβασης ή επαλήθευσης μέσω email για αυτό το Send;"
+  },
+  "removePassword": {
+    "message": "Αφαίρεση κωδικού πρόσβασης"
+  },
+  "removeEmailVerification": {
+    "message": "Κατάργηση επαλήθευσης email"
+  },
+  "removedPassword": {
+    "message": "Ο κωδικός πρόσβασης αφαιρέθηκε"
+  },
+  "removedEmailVerification": {
+    "message": "Η επαλήθευση μέσω email καταργήθηκε"
+  },
+  "removeSendPasswordConfirmation": {
+    "message": "Θέλετε σίγουρα να καταργήσετε την απαίτηση κωδικού πρόσβασης για αυτό το Send;",
+    "description": "'Send' is a noun and the name of a feature called 'Bitwarden Send'. It should not be translated."
+  },
+  "removeSendEmailVerificationConfirmation": {
+    "message": "Θέλετε σίγουρα να καταργήσετε την απαίτηση επαλήθευσης μέσω email για αυτό το Send;",
+    "description": "'Send' is a noun and the name of a feature called 'Bitwarden Send'. It should not be translated."
   },
   "deleteSend": {
     "message": "Διαγραφή Send",
     "description": "'Send' is a noun and the name of a feature called 'Bitwarden Send'. It should not be translated."
   },
   "deleteSendConfirmation": {
-    "message": "Είστε βέβαιοι ότι θέλετε να διαγράψετε αυτό το Send;",
+    "message": "Θέλετε σίγουρα να διαγράψετε αυτό το Send;",
     "description": "'Send' is a noun and the name of a feature called 'Bitwarden Send'. It should not be translated."
   },
   "deleteSendPermanentConfirmation": {
@@ -3854,7 +4105,7 @@
     "message": "Απαιτείται ημερομηνία και ώρα διαγραφής."
   },
   "dateParsingError": {
-    "message": "Παρουσιάστηκε σφάλμα κατά την αποθήκευση των ημερομηνιών διαγραφής και λήξης."
+    "message": "Προέκυψε σφάλμα κατά την αποθήκευση των ημερομηνιών διαγραφής και λήξης."
   },
   "hideYourEmail": {
     "message": "Απόκρυψη της διεύθυνσης email σας από τους θεατές."
@@ -3869,28 +4120,28 @@
     "message": "Αυτή η ενέργεια προστατεύεται. Για να συνεχίσετε, πληκτρολογήστε ξανά τον κύριο κωδικό πρόσβασης για να επαληθεύσετε την ταυτότητά σας."
   },
   "emailVerificationRequired": {
-    "message": "Απαιτείται επαλήθευση διεύθυνσης ηλ. ταχυδρομείου"
+    "message": "Απαιτείται επαλήθευση διεύθυνσης email"
   },
   "emailVerifiedV2": {
     "message": "Η διεύθυνση email επαληθεύτηκε"
   },
   "emailVerificationRequiredDesc": {
-    "message": "Πρέπει να επαληθεύσετε τη διεύθυνση ηλ. ταχυδρομείου σας για να χρησιμοποιήσετε αυτή τη λειτουργία. Μπορείτε να επαληθεύσετε τη διεύθυνσή σας στο διαδικτυακό θησαυ/κιο."
+    "message": "Πρέπει να επαληθεύσετε τη διεύθυνση email σας για να χρησιμοποιήσετε αυτήν τη λειτουργία. Μπορείτε να επαληθεύσετε τη διεύθυνσή σας στη διαδικτυακή θυρίδα."
   },
   "masterPasswordSuccessfullySet": {
     "message": "Ο κύριος κωδικός πρόσβασης ορίστηκε με επιτυχία"
   },
   "updatedMasterPassword": {
-    "message": "Ενημερώθηκε ο κύριος κωδικός πρόσβασης"
+    "message": "O κύριος κωδικός πρόσβασης ενημερώθηκε"
   },
   "updateMasterPassword": {
     "message": "Ενημέρωση κύριου κωδικού πρόσβασης"
   },
   "updateMasterPasswordWarning": {
-    "message": "Ο Κύριος Κωδικός Πρόσβασής σας άλλαξε πρόσφατα από διαχειριστή στον οργανισμό σας. Για να αποκτήσετε πρόσβαση στο vault, πρέπει να τον ενημερώσετε τώρα. Η διαδικασία θα σας αποσυνδέσει από την τρέχουσα συνεδρία σας, απαιτώντας από εσάς να συνδεθείτε ξανά. Οι ενεργές συνεδρίες σε άλλες συσκευές ενδέχεται να συνεχίσουν να είναι ενεργές για μία ώρα."
+    "message": "Ο κύριος κωδικός πρόσβασής σας άλλαξε πρόσφατα από έναν διαχειριστή στον οργανισμό σας. Για να αποκτήσετε πρόσβαση στη θυρίδα, πρέπει να τον ενημερώσετε τώρα. Η διαδικασία θα σας αποσυνδέσει από την τρέχουσα συνεδρία σας, απαιτώντας την εκ νέου σύνδεσή σας. Οι ενεργές συνεδρίες σε άλλες συσκευές ενδέχεται να παραμείνουν ενεργές για έως και μία ώρα."
   },
   "updateWeakMasterPasswordWarning": {
-    "message": "Ο Κύριος κωδικός πρόσβασης δεν πληροί τις απαιτήσεις πολιτικής αυτού του οργανισμού. Για να έχετε πρόσβαση στο vault, πρέπει να ενημερώσετε τον Κύριο σας κωδικό άμεσα. Η διαδικασία θα σας αποσυνδέσει από την τρέχουσα συνεδρία σας, απαιτώντας από εσάς να συνδεθείτε ξανά. Οι ενεργές συνεδρίες σε άλλες συσκευές ενδέχεται να συνεχίσουν να είναι ενεργές για μία ώρα."
+    "message": "Ο κύριος κωδικός πρόσβασής σας δεν πληροί μία ή περισσότερες πολιτικές του οργανισμού σας. Για να αποκτήσετε πρόσβαση στη θυρίδα, πρέπει να ενημερώσετε τον κύριο κωδικό πρόσβασής σας τώρα. Η διαδικασία θα σας αποσυνδέσει από την τρέχουσα συνεδρία σας, απαιτώντας την εκ νέου σύνδεσή σας. Οι ενεργές συνεδρίες σε άλλες συσκευές ενδέχεται να παραμείνουν ενεργές για έως και μία ώρα."
   },
   "tdeDisabledMasterPasswordRequired": {
     "message": "Ο οργανισμός σας έχει απενεργοποιήσει την κρυπτογράφηση αξιόπιστης συσκευής. Παρακαλώ ορίστε έναν κύριο κωδικό πρόσβασης για να αποκτήσετε πρόσβαση στο θησαυροφυλάκιο σας."
@@ -3902,7 +4153,7 @@
     "message": "Αυτός ο οργανισμός έχει μια επιχειρηματική πολιτική που θα σας εγγράψει αυτόματα στην επαναφορά κωδικού. Η εγγραφή θα επιτρέψει στους διαχειριστές του οργανισμού να αλλάξουν τον κύριο κωδικό πρόσβασης σας."
   },
   "selectFolder": {
-    "message": "Επιλέξτε φάκελο..."
+    "message": "Επιλογή φακέλου..."
   },
   "noFoldersFound": {
     "message": "Δεν βρέθηκαν φάκελοι",
@@ -4013,7 +4264,7 @@
     "message": "Δεν είναι δυνατή η αναγνώριση ενός έγκυρου στοιχείου φόρμας. Δοκιμάστε να επιθεωρήσετε τον κώδικα HTML."
   },
   "copyCustomFieldNameNotUnique": {
-    "message": "Δε βρέθηκε μοναδικό αναγνωριστικό."
+    "message": "Δεν βρέθηκαν μοναδικά αναγνωριστικά."
   },
   "organizationName": {
     "message": "Όνομα οργανισμού"
@@ -4031,16 +4282,16 @@
     "message": "Ο κύριος κωδικός πρόσβασης αφαιρέθηκε"
   },
   "leaveOrganizationConfirmation": {
-    "message": "Είστε βέβαιοι ότι θέλετε να φύγετε από αυτόν τον οργανισμό;"
+    "message": "Θέλετε σίγουρα να αποχωρήσετε από αυτόν τον οργανισμό;"
   },
   "leftOrganization": {
-    "message": "Έχετε φύγει από τον οργανισμό."
+    "message": "Έχετε αποχωρήσει από τον οργανισμό."
   },
   "toggleCharacterCount": {
     "message": "Εναλλαγή αριθμού χαρακτήρων"
   },
   "sessionTimeout": {
-    "message": "Έχει λήξει το χρονικό όριο. Παρακαλώ επιστρέψτε και προσπαθήστε να συνδεθείτε ξανά."
+    "message": "Το χρονικό όριο της συνεδρίας σας έληξε. Επιστρέψτε και δοκιμάστε να συνδεθείτε ξανά."
   },
   "exportingPersonalVaultTitle": {
     "message": "Εξαγωγή ατομικής θυρίδας"
@@ -4117,7 +4368,7 @@
     "message": "Δημιουργία ονόματος χρήστη"
   },
   "generateEmail": {
-    "message": "Δημιουργία διεύθυνσης ηλ. ταχυδρομείου"
+    "message": "Δημιουργία διεύθυνσης email"
   },
   "spinboxBoundariesHint": {
     "message": "Η τιμή πρέπει να είναι μεταξύ $MIN$ και $MAX$.",
@@ -4185,7 +4436,7 @@
     "message": "Δημιουργήστε ένα ψευδώνυμο διεύθυνσης email σε μια εξωτερική υπηρεσία προώθησης."
   },
   "forwarderDomainName": {
-    "message": "Τομέας ηλ. ταχυδρομείου",
+    "message": "Τομέας email",
     "description": "Labels the domain name email forwarder service option"
   },
   "forwarderDomainNameHint": {
@@ -4279,7 +4530,7 @@
     }
   },
   "forwarderNoDomain": {
-    "message": "Μη έγκυρος $SERVICENAME$ τομέας.",
+    "message": "Μη έγκυρος τομέας για το $SERVICENAME$.",
     "description": "Displayed when the domain is empty or domain authorization failed at the forwarding service.",
     "placeholders": {
       "servicename": {
@@ -4289,7 +4540,7 @@
     }
   },
   "forwarderNoUrl": {
-    "message": "Μη έγκυρο $SERVICENAME$ url.",
+    "message": "Μη έγκυρο URL για το $SERVICENAME$.",
     "description": "Displayed when the url of the forwarding service wasn't supplied.",
     "placeholders": {
       "servicename": {
@@ -4298,8 +4549,32 @@
       }
     }
   },
+  "forwarderUnsafeUrl": {
+    "message": "This URL isn't allowed. It must use https and can't point to a local or private network address.",
+    "description": "Displayed when a forwarder's base url fails to use https or targets a local/private network address."
+  },
+  "forwarderMalformedUrl": {
+    "message": "Εισαγάγετε ένα έγκυρο URL",
+    "description": "Displayed when a forwarder's base url can't be parsed as a url at all."
+  },
+  "forwarderUnsafeUrlDialogTitle": {
+    "message": "Ανιχνεύθηκε μη ασφαλές URL",
+    "description": "Title of the dialog shown when a forwarder's self-hosted base url fails the safety check."
+  },
+  "forwarderUnsafeUrlDialogContent": {
+    "message": "This URL may be insecure or point to a private network. Using it may result in exposure of private data. Only continue if you trust this server.",
+    "description": "Body of the dialog shown when a forwarder's self-hosted base url fails the safety check."
+  },
+  "forwarderTrustUrl": {
+    "message": "Ορισμός ως έμπιστο URL",
+    "description": "Accept button on the forwarder unsafe url confirmation dialog."
+  },
+  "forwarderUrlTrustedHint": {
+    "message": "This URL has been marked as trusted. You can edit at any time.",
+    "description": "Hint shown below the forwarder base url field once the user has trusted an unsafe value."
+  },
   "forwarderUnknownError": {
-    "message": "Παρουσιάστηκε άγνωστο $SERVICENAME$ σφάλμα.",
+    "message": "Προέκυψε άγνωστο σφάλμα στο $SERVICENAME$.",
     "description": "Displayed when the forwarding service failed due to an unknown error.",
     "placeholders": {
       "servicename": {
@@ -4319,7 +4594,7 @@
     }
   },
   "forwarderWebsitePrefix": {
-    "message": "Προσθήκη προθέματος ιστότοπου",
+    "message": "Προσθήκη προθέματος ιστοτόπου",
     "description": "Labels the option to use the current website as a prefix for Fastmail masked email addresses"
   },
   "forwarderWebsitePrefixHint": {
@@ -4327,11 +4602,11 @@
     "description": "Hint text for the website prefix option in Fastmail forwarder settings"
   },
   "hostname": {
-    "message": "Hostname",
+    "message": "Όνομα κεντρικού υπολογιστή",
     "description": "Part of a URL."
   },
   "apiAccessToken": {
-    "message": "API Access Token"
+    "message": "Διακριτικό πρόσβασης API"
   },
   "apiKey": {
     "message": "Kλειδί API"
@@ -4424,7 +4699,7 @@
     "message": "Θα ειδοποιηθείτε μόλις εγκριθεί η αίτηση"
   },
   "needAnotherOptionV1": {
-    "message": "Χρειάζεστε μια άλλη επιλογή;"
+    "message": "Χρειάζεστε κάποια άλλη επιλογή;"
   },
   "loginInitiated": {
     "message": "Η σύνδεση ξεκίνησε"
@@ -4433,7 +4708,7 @@
     "message": "Το αίτημα στάλθηκε"
   },
   "loginRequestApprovedForEmailOnDevice": {
-    "message": "Το αίτημα σύνδεσης εγκρίθηκε για $EMAIL$ στη συσκευή $DEVICE$",
+    "message": "Το αίτημα σύνδεσης εγκρίθηκε για το $EMAIL$ στη συσκευή $DEVICE$",
     "placeholders": {
       "email": {
         "content": "$1",
@@ -4479,7 +4754,7 @@
     "message": "Εκτεθειμένος Κύριος Κωδικός Πρόσβασης"
   },
   "exposedMasterPasswordDesc": {
-    "message": "Ο κωδικός έχει βρεθεί σε παραβίαση δεδομένων. Χρησιμοποιήστε έναν μοναδικό κωδικό για την προστασία του λογαριασμού σας. Είστε σίγουροι ότι θέλετε να χρησιμοποιήσετε έναν εκτεθειμένο κωδικό πρόσβασης;"
+    "message": "Ο κωδικός πρόσβασης εντοπίστηκε σε παραβίαση δεδομένων. Χρησιμοποιήστε έναν μοναδικό κωδικό πρόσβασης για την προστασία του λογαριασμού σας. Θέλετε σίγουρα να χρησιμοποιήσετε έναν εκτεθειμένο κωδικό πρόσβασης;"
   },
   "weakAndExposedMasterPassword": {
     "message": "Αδύναμος και Εκτεθειμένος Κύριος Κωδικός Πρόσβασης"
@@ -4687,22 +4962,22 @@
     "message": "Δημιουργία λογαριασμού στο"
   },
   "checkYourEmail": {
-    "message": "Ελέγξτε το ηλ. ταχυδρομείο σας"
+    "message": "Ελέγξτε τα email σας"
   },
   "followTheLinkInTheEmailSentTo": {
-    "message": "Ακολουθήστε το σύνδεσμο στο μήνυμα ηλ. ταχυδρομείου που στάλθηκε στο"
+    "message": "Ακολουθήστε τον σύνδεσμο στο email που στάλθηκε στο"
   },
   "andContinueCreatingYourAccount": {
     "message": "και συνεχίστε στη δημιουργία του λογαριασμού σας."
   },
   "noEmail": {
-    "message": "Κανένα μήνυμα ηλ. ταχυδρομείου;"
+    "message": "Δεν βλέπετε κανένα email;"
   },
   "goBack": {
     "message": "Επιστροφή"
   },
   "toEditYourEmailAddress": {
-    "message": "για να επεξεργαστείτε τη διεύθυνση ηλ. ταχυδρομείου σας."
+    "message": "για να επεξεργαστείτε τη διεύθυνση email σας."
   },
   "eu": {
     "message": "ΕΕ",
@@ -4727,7 +5002,7 @@
     "message": "Το αίτημά σας εστάλη στον διαχειριστή σας."
   },
   "troubleLoggingIn": {
-    "message": "Δεν μπορείτε να συνδεθείτε;"
+    "message": "Πρόβλημα σύνδεσης;"
   },
   "loginApproved": {
     "message": "Η σύνδεση εγκρίθηκε"
@@ -4828,7 +5103,7 @@
     }
   },
   "multipleInputEmails": {
-    "message": "1 ή περισσότερες διευθύνσεις ηλ. ταχυδρομείου δεν είναι έγκυρες"
+    "message": "1 ή περισσότερες διευθύνσεις email δεν είναι έγκυρες"
   },
   "sendEmailsCharacterLimitReached": {
     "message": "Η λίστα παραληπτών email δεν μπορεί να υπερβαίνει τους 2.500 χαρακτήρες. Αφαιρέστε έναν ή περισσότερους παραλήπτες για να συνεχίσετε."
@@ -4838,7 +5113,7 @@
     "description": "Notification to inform the user that a form's input can't contain only whitespace."
   },
   "inputEmail": {
-    "message": "Η καταχώρηση δεν είναι διεύθυνση ηλ. ταχυδρομείου."
+    "message": "Η είσοδος δεν είναι διεύθυνση email."
   },
   "fieldsNeedAttention": {
     "message": "Το/α $COUNT$ παραπάνω πεδίo/α χρειάζονται την προσοχή σας.",
@@ -4953,7 +5228,7 @@
     "description": "Screen reader text for when a login item is focused where a partial username is displayed. SR will announce this phrase before reading the text of the partial username"
   },
   "noItemsToShow": {
-    "message": "Δεν υπάρχουν αντικείμενα για προβολή",
+    "message": "Δεν υπάρχουν στοιχεία προς εμφάνιση",
     "description": "Text to show in overlay if there are no matching items"
   },
   "newItem": {
@@ -5002,7 +5277,7 @@
     "message": "Σφάλμα εισαγωγής"
   },
   "importErrorDesc": {
-    "message": "Παρουσιάστηκε πρόβλημα με τα δεδομένα που επιχειρήσατε να εισαγάγετε. Παρακαλώ επιλύστε τα σφάλματα που αναφέρονται παρακάτω στο αρχείο προέλευσης και προσπαθήστε ξανά."
+    "message": "Προέκυψε πρόβλημα με τα δεδομένα που επιχειρήσατε να εισαγάγετε. Επιλύστε τα σφάλματα που αναφέρονται παρακάτω στο αρχείο προέλευσης και δοκιμάστε ξανά."
   },
   "resolveTheErrorsBelowAndTryAgain": {
     "message": "Επιλύστε τα παρακάτω σφάλματα και προσπαθήστε ξανά."
@@ -5021,6 +5296,77 @@
         "example": "2"
       }
     }
+  },
+  "importSuccessful": {
+    "message": "Import successful"
+  },
+  "importConfirmationBody": {
+    "message": "You’ve successfully imported $AMOUNT$ items into Bitwarden.",
+    "placeholders": {
+      "amount": {
+        "content": "$1",
+        "example": "74"
+      }
+    }
+  },
+  "importConfirmationBodySingular": {
+    "message": "You’ve successfully imported 1 item into Bitwarden."
+  },
+  "importConfirmationTipLabel": {
+    "message": "Tip:"
+  },
+  "importDeleteFileTip": {
+    "message": "Don't forget to delete $FILENAME$. It contains sensitive data and may be unencrypted.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "bitwarden_export.json"
+      }
+    }
+  },
+  "importDeleteFileTipGeneric": {
+    "message": "Don't forget to delete your import file. It contains sensitive data and may be unencrypted."
+  },
+  "importingTitle": {
+    "message": "Importing"
+  },
+  "importingDescription": {
+    "message": "This process may take a few minutes."
+  },
+  "importingItemsTitle": {
+    "message": "Importing $COUNT$ items!",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "74"
+      }
+    }
+  },
+  "importingItemsTitleSingular": {
+    "message": "Importing 1 item!"
+  },
+  "openingExtensionSubtitle": {
+    "message": "Opening the browser extension"
+  },
+  "openedExtensionTitle": {
+    "message": "Opened the browser extension"
+  },
+  "somethingWentWrong": {
+    "message": "Something went wrong..."
+  },
+  "openingExtensionError": {
+    "message": "We had trouble opening the Bitwarden browser extension. Click the button to open it now."
+  },
+  "openExtension": {
+    "message": "Open extension"
+  },
+  "openingExtensionToolbarErrorPart1": {
+    "message": "We had trouble opening the Bitwarden browser extension. Open the Bitwarden icon ",
+    "description": "This will be used as part of a larger sentence, broken up to include the Bitwarden icon. The full sentence will read 'We had trouble opening the Bitwarden browser extension. Open the Bitwarden icon [Bitwarden Icon] from the toolbar.'"
+  },
+  "openingExtensionToolbarErrorPart2": {
+    "message": " from the toolbar.",
+    "description": "This will be used as part of a larger sentence, broken up to include the Bitwarden icon. The full sentence will read 'We had trouble opening the Bitwarden browser extension. Open the Bitwarden icon [Bitwarden Icon] from the toolbar.'"
   },
   "tryAgain": {
     "message": "Προσπαθήστε ξανά"
@@ -5041,7 +5387,7 @@
     "message": "Αδύνατη η ολοκλήρωση των βιομετρικών."
   },
   "needADifferentMethod": {
-    "message": "Χρειάζεστε μια διαφορετική μέθοδο;"
+    "message": "Χρειάζεστε μια άλλη μέθοδο;"
   },
   "useMasterPassword": {
     "message": "Χρήση κύριου κωδικού πρόσβασης"
@@ -5062,7 +5408,7 @@
     "message": "Σύνολο"
   },
   "importWarning": {
-    "message": "Εισαγάγετε δεδομένα στο $ORGANIZATION$. Τα δεδομένα σας μπορεί να μοιραστούν με μέλη αυτού του οργανισμού. Θέλετε να συνεχίσετε;",
+    "message": "Κάνετε εισαγωγή δεδομένων στον οργανισμό $ORGANIZATION$. Τα δεδομένα σας ενδέχεται να κοινοποιηθούν στα μέλη αυτού του οργανισμού. Θέλετε να συνεχίσετε;",
     "placeholders": {
       "organization": {
         "content": "$1",
@@ -5071,7 +5417,7 @@
     }
   },
   "duoHealthCheckResultsInNullAuthUrlError": {
-    "message": "Σφάλμα κατά τη σύνδεση με την υπηρεσία Duo. Χρησιμοποιήστε μια διαφορετική μέθοδο σύνδεσης δύο βημάτων ή επικοινωνήστε με την Duo για βοήθεια."
+    "message": "Σφάλμα κατά τη σύνδεση με την υπηρεσία Duo. Χρησιμοποιήστε μια άλλη μέθοδο σύνδεσης δύο βημάτων ή επικοινωνήστε με το Duo για βοήθεια."
   },
   "duoRequiredForAccount": {
     "message": "Απαιτείται σύνδεση δύο βημάτων Duo για το λογαριασμό σας."
@@ -5084,6 +5430,9 @@
   },
   "importFormatError": {
     "message": "Τα δεδομένα δεν έχουν διαμορφωθεί σωστά. Ελέγξτε το αρχείο εισαγωγής και δοκιμάστε ξανά."
+  },
+  "importUnsupportedKdfSettings": {
+    "message": "This file uses unsupported encryption settings and cannot be imported."
   },
   "importNothingError": {
     "message": "Τίποτα δεν εισήχθη."
@@ -5166,19 +5515,6 @@
   "learnAboutImportOptions": {
     "message": "Μάθετε για τις επιλογές εισαγωγής σας"
   },
-  "selectImportFolder": {
-    "message": "Επιλέξτε έναν φάκελο"
-  },
-  "selectImportCollection": {
-    "message": "Επιλέξτε μια συλλογή"
-  },
-  "selectImportSharedFolder": {
-    "message": "Επιλέξτε κοινόχρηστο φάκελο"
-  },
-  "importTargetMyFolder": {
-    "message": "Ο φάκελός μου",
-    "description": "Label for the import destination folder selector when importing into the user's own vault. The title-case F is intentional here; use 'myFolder' for the sentence-case form."
-  },
   "importTargetHintCollection": {
     "message": "Επιλέξτε αυτήν την επιλογή εάν θέλετε τα περιεχόμενα του εισαγόμενου αρχείου να μετακινηθούν σε συλλογή"
   },
@@ -5192,7 +5528,7 @@
     "message": "Το αρχείο περιέχει μη συσχετισμένα στοιχεία."
   },
   "selectFormat": {
-    "message": "Επιλέξτε τον τύπο του αρχείου εισαγωγής"
+    "message": "Επιλέξτε τη μορφή του αρχείου εισαγωγής"
   },
   "selectImportFile": {
     "message": "Επιλέξτε το αρχείο εισαγωγής"
@@ -5228,7 +5564,7 @@
     }
   },
   "filesAdded": {
-    "message": "$COUNT$ αρχεία προστέθηκαν: $FILE_NAMES$",
+    "message": "Προστέθηκαν $COUNT$ αρχεία: $FILE_NAMES$",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -5305,6 +5641,140 @@
   "importHelpCenterLinkText": {
     "message": "Κέντρο βοήθειας"
   },
+  "uploadFile": {
+    "message": "Μεταφόρτωση αρχείου"
+  },
+  "pasteAsPlainText": {
+    "message": "Επικόλληση ως απλό κείμενο"
+  },
+  "plainText": {
+    "message": "Απλό κείμενο"
+  },
+  "profile": {
+    "message": "Προφίλ"
+  },
+  "importManuallyInstead": {
+    "message": "Import manually instead"
+  },
+  "directlyImportInstead": {
+    "message": "Απευθείας εισαγωγή"
+  },
+  "fastest": {
+    "message": "Fastest"
+  },
+  "importDataTitle": {
+    "message": "Import your data"
+  },
+  "importDataDirectTitle": {
+    "message": "Εισαγάγετε τα δεδομένα σας μέσα σε λίγα λεπτά"
+  },
+  "importDataDirectSubtitlePrefix": {
+    "message": "Εισαγάγετε τα στοιχεία σας απευθείας από το",
+    "description": "First half of a sentence that continues with a vendor name rendered in bold, then concludes with importDataDirectSubtitleSuffix. Fixed order, not independently reorderable: 'Import your items directly from [KeePass] to get all your data.'"
+  },
+  "importDataDirectSubtitleSuffix": {
+    "message": "για να λάβετε όλα τα δεδομένα σας.",
+    "description": "Second half of the sentence started by importDataDirectSubtitlePrefix, continuing immediately after the bolded vendor name."
+  },
+  "importDataManualSubtitle": {
+    "message": "Import from $VENDOR$ or copy and paste the export content.",
+    "placeholders": {
+      "vendor": {
+        "content": "$1",
+        "example": "1Password"
+      }
+    }
+  },
+  "importDataChromiumSubtitle": {
+    "message": "Select the profile you wish to import passwords from."
+  },
+  "noBrowserProfilesFound": {
+    "message": "No browser profiles were found"
+  },
+  "importDataLoginTitle": {
+    "message": "Σύνδεση στο $VENDOR$",
+    "placeholders": {
+      "vendor": {
+        "content": "$1",
+        "example": "Keeper"
+      }
+    }
+  },
+  "importDataLoginSubtitle": {
+    "message": "Your credentials are encrypted in transit and never stored."
+  },
+  "importDataSecureByDesignTitle": {
+    "message": "Secure by design"
+  },
+  "importDataSecureByDesignBody": {
+    "message": "End-to-end encrypted handoff. Bitwarden never sees your $VENDOR$ login details.",
+    "placeholders": {
+      "vendor": {
+        "content": "$1",
+        "example": "1Password"
+      }
+    }
+  },
+  "importDataLoginInfoTitle": {
+    "message": "Θα ζητήσουμε τα στοιχεία σύνδεσής σας"
+  },
+  "importDataLoginInfoBody": {
+    "message": "Στο επόμενο βήμα, συνδεθείτε στον λογαριασμό σας στο $VENDOR$.",
+    "placeholders": {
+      "vendor": {
+        "content": "$1",
+        "example": "1Password"
+      }
+    }
+  },
+  "importDataEverythingTransfersTitle": {
+    "message": "Everything transfers"
+  },
+  "importDataEverythingTransfersBody": {
+    "message": "Logins, cards, identities, secure notes, and TOTPs with their folder structure preserved."
+  },
+  "importDataSecureByDesignTitleV2": {
+    "message": "Fast and secure"
+  },
+  "importDataSecureByDesignBodyV2": {
+    "message": "This process is end-to-end encrypted. No export file needed."
+  },
+  "importDataLoginInfoTitleV2": {
+    "message": "All you need is your login"
+  },
+  "importDataLoginInfoBodyV2": {
+    "message": "In the next step, you'll enter your $VENDOR$ login details.",
+    "placeholders": {
+      "vendor": {
+        "content": "$1",
+        "example": "1Password"
+      }
+    }
+  },
+  "importDataAutomaticTransferTitle": {
+    "message": "What will transfer"
+  },
+  "importDataAutomaticTransferBody": {
+    "message": "Your logins, other items, and folders will transfer. Passkeys and attachments may be excluded."
+  },
+  "importAcceptedFormats": {
+    "message": "Αποδεκτές μορφές: $FORMATS$",
+    "placeholders": {
+      "formats": {
+        "content": "$1",
+        "example": ".json, .csv, .1pux"
+      }
+    }
+  },
+  "importVendorFileType": {
+    "message": "Τύπος αρχείου $VENDOR$",
+    "placeholders": {
+      "vendor": {
+        "content": "$1",
+        "example": "KeePass"
+      }
+    }
+  },
   "importChromiumAliasPreamble": {
     "message": "Η διαδικασία είναι ακριβώς η ίδια με την εισαγωγή από το Google Chrome.",
     "description": "Shown for Chromium-based browsers other than Chrome, immediately before importHelpCenterInstructions."
@@ -5340,7 +5810,7 @@
     "message": "Χρησιμοποιώντας την εφαρμογή Password Dragon desktop, μεταβείτε στο «File» → «Export» → «To XML». Στο παράθυρο διαλόγου που εμφανίζεται επιλέξτε «All Rows» και επιλέξτε όλα τα πεδία. Κάντε κλικ στο κουμπί «Export» και αποθηκεύστε το αρχείο XML."
   },
   "importEnpassCsvInstructions": {
-    "message": "Χρησιμοποιώντας την εφαρμογή Enpass desktop, μεταβείτε στο «File» → «Export» → «As CSV». Επιλέξτε «OK» στην προειδοποίηση και αποθηκεύστε το αρχείο CSV. Σημειώστε ότι ο εισαγωγέας υποστηρίζει μόνο αρχεία που εξάγονται όταν το Enpass είναι ρυθμισμένο στα Αγγλικά, επομένως προσαρμόστε τις ρυθμίσεις σας ανάλογα."
+    "message": "Χρησιμοποιώντας την εφαρμογή Enpass για υπολογιστές, μεταβείτε στο «File» → «Export» → «As CSV». Επιλέξτε «OK» στην προειδοποίηση και αποθηκεύστε το αρχείο CSV. Σημειώστε ότι το εργαλείο εισαγωγής υποστηρίζει μόνο αρχεία που εξάγονται όταν το Enpass είναι ρυθμισμένο στα Αγγλικά, επομένως προσαρμόστε τις ρυθμίσεις σας κατάλληλα."
   },
   "importEnpassJsonInstructions": {
     "message": "Χρησιμοποιώντας την εφαρμογή Enpass 6 desktop, κάντε κλικ στο κουμπί μενού και μεταβείτε στο «File» → «Export». Επιλέξτε την επιλογή μορφής αρχείου «.json» και αποθηκεύστε το αρχείο JSON."
@@ -5383,7 +5853,7 @@
     "description": "Followed by a literal filename (zoho_export.csv) rendered as code, then a period."
   },
   "importSplashidInstructions": {
-    "message": "Χρησιμοποιώντας την εφαρμογή SplashID Safe desktop, κάντε κλικ στο μπλε λογότυπο λουκέτου του SplashID στην επάνω δεξιά γωνία. Μεταβείτε στο «Export» → «Export as CSV» και αποθηκεύστε το αρχείο CSV."
+    "message": "Χρησιμοποιώντας την εφαρμογή SplashID Safe για υπολογιστές, κάντε κλικ στο μπλε λογότυπο λουκέτου του SplashID στην επάνω δεξιά γωνία. Μεταβείτε στο «Export» → «Export as CSV» και αποθηκεύστε το αρχείο CSV."
   },
   "importPasskeepInstructions": {
     "message": "Χρησιμοποιώντας την εφαρμογή PassKeep για κινητά, μεταβείτε στο «Backup/Restore». Βρείτε την ενότητα «CSV Backup/Restore» και κάντε κλικ στο «Backup to CSV» για να αποθηκεύσετε το αρχείο CSV."
@@ -5419,7 +5889,7 @@
     "message": "Χρησιμοποιώντας την εφαρμογή Password Agent desktop μεταβείτε στο «File» → «Export», επιλέξτε το κουμπί «Fields to export» και επιλέξτε όλα τα πεδία, αλλάξτε το «Output format» σε «CSV» και μετά κάντε κλικ στο κουμπί «Start» για να αποθηκεύσετε το αρχείο CSV."
   },
   "importPasspackInstructions": {
-    "message": "Συνδεθείτε στο vault του ιστότοπου Passpack και μεταβείτε στο «Settings» → «Export», μετά κάντε κλικ στο κουμπί «Download» για να αποθηκεύσετε το αρχείο CSV."
+    "message": "Συνδεθείτε στη θυρίδα του ιστοτόπου του Passpack, μεταβείτε στο «Settings» → «Export» και κάντε κλικ στο κουμπί «Download» για να αποθηκεύσετε το αρχείο CSV."
   },
   "importPassmanInstructions": {
     "message": "Ανοίξτε το vault σας Passman και κάντε κλικ στο «Settings» στην κάτω αριστερή γωνία. Στο παράθυρο «Settings» μεταβείτε στην καρτέλα «Export credentials» και επιλέξτε «JSON» ως τύπο εξαγωγής. Εισαγάγετε τη φράση πρόσβασης του vault σας και κάντε κλικ στο κουμπί «Export» για να αποθηκεύσετε το αρχείο JSON."
@@ -5431,7 +5901,7 @@
     "message": "Ανοίξτε την εφαρμογή Avast Passwords desktop και μεταβείτε στο «Settings» → «Import/export data». Επιλέξτε το κουμπί «Export» για την επιλογή «Export to JSON file» για να αποθηκεύσετε το αρχείο JSON."
   },
   "importFsecureInstructions": {
-    "message": "Ανοίξτε την εφαρμογή F-Secure KEY desktop και μεταβείτε στο «Settings» → «Export Passwords». Επιλέξτε το κουμπί «Export», εισαγάγετε τον κύριο κωδικό πρόσβασής σας και αποθηκεύστε το αρχείο FSK."
+    "message": "Ανοίξτε την εφαρμογή F-Secure KEY για υπολογιστές και μεταβείτε στο «Settings» → «Export Passwords». Επιλέξτε το κουμπί «Export», εισαγάγετε τον κύριο κωδικό πρόσβασής σας και αποθηκεύστε το αρχείο FSK."
   },
   "importKasperskyInstructions": {
     "message": "Ανοίξτε την εφαρμογή Kaspersky Password Manager desktop και μεταβείτε στο «Settings» → «Import/Export». Βρείτε την ενότητα «Export to text file» και επιλέξτε το κουμπί «Export» για να αποθηκεύσετε το αρχείο TXT."
@@ -5449,7 +5919,7 @@
     "message": "Εξάγετε το SecureSafe password safe σας σε αρχείο CSV με οριοθέτη κόμμα."
   },
   "importLogmeonceInstructions": {
-    "message": "Ανοίξτε την επέκταση προγράμματος περιήγησης LogMeOnce, μετά μεταβείτε στο «Open Menu» → «Export To» και επιλέξτε «CSV File» για να αποθηκεύσετε το αρχείο CSV."
+    "message": "Ανοίξτε την επέκταση προγράμματος περιήγησης LogMeOnce, μεταβείτε στο «Open Menu» → «Export To» και επιλέξτε «CSV File» για να αποθηκεύσετε το αρχείο CSV."
   },
   "importBlackberryInstructions": {
     "message": "Ανοίξτε την εφαρμογή BlackBerry Password Keeper, μετά μεταβείτε στο «Settings» → «Import/Export». Επιλέξτε «Export Passwords» και ακολουθήστε τις οδηγίες στην οθόνη για να αποθηκεύσετε το μη κρυπτογραφημένο αρχείο CSV."
@@ -5470,7 +5940,7 @@
     "message": "Συνδεθείτε στο web vault του Psono, κάντε κλικ στο αναπτυσσόμενο μενού «Signed in as», επιλέξτε «Others». Μεταβείτε στην καρτέλα «Export» και επιλέξτε εξαγωγή τύπου json και μετά κάντε κλικ στο Export."
   },
   "importPasskyInstructions": {
-    "message": "Συνδεθείτε στο «https://vault.passky.org» → «Import & Export» → «Export» στην ενότητα Passky. (Το «Backup» δεν υποστηρίζεται καθώς είναι κρυπτογραφημένο)."
+    "message": "Συνδεθείτε στο «https://vault.passky.org» → «Import & Export» → «Export» στην ενότητα «Passky». (Το «Backup» δεν υποστηρίζεται καθώς είναι κρυπτογραφημένο)."
   },
   "importProtonpassInstructions": {
     "message": "Στην επέκταση προγράμματος περιήγησης ProtonPass, μεταβείτε στο Settings > Export. Εξάγετε χωρίς κρυπτογράφηση PGP και αποθηκεύστε το αρχείο zip."
@@ -5494,7 +5964,7 @@
     "message": "Συνδεθείτε στο Delinea, αναζητήστε «Import/Export» -> επιλέξτε «Export» -> Επιλέξτε «CSV» ως Export format -> Επιλέξτε «QuantumLock» ως Authenticator type -> εισαγάγετε τον κωδικό πρόσβασής σας και επιλέξτε «Export» για να αποθηκεύσετε το αρχείο CSV."
   },
   "confirmVaultImport": {
-    "message": "Επιβεβαίωση εισαγωγής θησαυ/κίου"
+    "message": "Επιβεβαίωση εισαγωγής θυρίδας"
   },
   "confirmVaultImportDesc": {
     "message": "Αυτό το αρχείο προστατεύεται με κωδικό πρόσβασης. Παρακαλώ εισαγάγετε τον κωδικό πρόσβασης για την εισαγωγή δεδομένων."
@@ -5505,11 +5975,44 @@
   "keePassMasterPassword": {
     "message": "Κύριος κωδικός πρόσβασης KeePass"
   },
+  "keePassMasterPasswordV2": {
+    "message": "Κωδικός πρόσβασης $VENDOR$",
+    "placeholders": {
+      "vendor": {
+        "content": "$1",
+        "example": "KeePass"
+      }
+    }
+  },
+  "kdbxPasswordRequired": {
+    "message": "Απαιτείται κωδικός πρόσβασης."
+  },
+  "filePasswordRequired": {
+    "message": "Απαιτείται κωδικός πρόσβασης αρχείου"
+  },
+  "filePasswordInvalid": {
+    "message": "Εισαγάγετε έναν έγκυρο κωδικό πρόσβασης αρχείου."
+  },
+  "filePasswordProtectedSubtitle": {
+    "message": "The file uploaded is password protected. Enter the password to continue."
+  },
+  "selectProfile": {
+    "message": "Επιλογή προφίλ"
+  },
+  "kdbxPasswordInvalid": {
+    "message": "Εισαγάγετε έναν έγκυρο κωδικό πρόσβασης"
+  },
+  "importAccountMismatchError": {
+    "message": "This file can only be imported into the account it was exported from."
+  },
   "addKeyFile": {
     "message": "Προσθήκη αρχείου κλειδιού"
   },
   "keyFileUpload": {
     "message": "Μεταφόρτωση αρχείου κλειδιού"
+  },
+  "keyFileUploadV2": {
+    "message": "Αρχείο κλειδιού"
   },
   "kdbxFileUpload": {
     "message": "Μεταφόρτωση αρχείου KDBX"
@@ -5535,6 +6038,18 @@
   "exportSuccessSkippedAttachment": {
     "message": "1 κατεστραμμένο συνημμένο παραλείφθηκε κατά την εξαγωγή. Όλα τα άλλα δεδομένα θησαυροφυλακίου και συνημμένα εξήχθησαν με επιτυχία."
   },
+  "exportExcludedGatedItem": {
+    "message": "1 item was not included in this export. It is protected by a privileged access rule, so its credentials are not available on this device."
+  },
+  "exportExcludedGatedItems": {
+    "message": "$COUNT$ items were not included in this export. They are protected by privileged access rules, so their credentials are not available on this device.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
   "exportSuccessSkippedAttachments": {
     "message": "$COUNT$ κατεστραμμένα συνημμένα παραλείφθηκαν κατά την εξαγωγή. Όλα τα άλλα δεδομένα θησαυροφυλακίου και συνημμένα εξήχθησαν με επιτυχία.",
     "placeholders": {
@@ -5554,10 +6069,10 @@
     "message": "Έχετε συνδεθεί!"
   },
   "passkeyNotCopied": {
-    "message": "Το κλειδί πρόσβασης δε θα αντιγραφεί"
+    "message": "Το κλειδί πρόσβασης δεν θα αντιγραφεί"
   },
   "passkeyNotCopiedAlert": {
-    "message": "Το κλειδί πρόσβασης δε θα αντιγραφεί στο κλωνοποιημένο αντικείμενο. Θέλετε να συνεχίσετε την κλωνοποίηση αυτού του αντικειμένου;"
+    "message": "Το κλειδί πρόσβασης δεν θα αντιγραφεί στο κλωνοποιημένο στοιχείο. Θέλετε να συνεχίσετε την κλωνοποίηση αυτού του στοιχείου;"
   },
   "logInWithPasskeyQuestion": {
     "message": "Σύνδεση με κλειδί πρόσβασης;"
@@ -5575,7 +6090,7 @@
     "message": "Δεν υπάρχουν αντίστοιχες συνδέσεις για αυτόν τον ιστότοπο"
   },
   "searchSavePasskeyNewLogin": {
-    "message": "Αναζήτηση ή αποθήκευση κωδικού πρόσβασης ως νέα σύνδεση"
+    "message": "Αναζήτηση ή αποθήκευση κλειδιού πρόσβασης ως νέας σύνδεσης"
   },
   "confirm": {
     "message": "Επιβεβαίωση"
@@ -5629,16 +6144,100 @@
     "message": "Ο πολυμερής έλεγχος ταυτότητας απέτυχε"
   },
   "keeperConnectionError": {
-    "message": "Παρουσιάστηκε πρόβλημα επικοινωνίας με το Keeper. Δοκιμάστε ξανά την εισαγωγή."
+    "message": "Προέκυψε πρόβλημα επικοινωνίας με το Keeper. Δοκιμάστε ξανά την εισαγωγή."
   },
   "includeSharedFolders": {
     "message": "Συμπερίληψη κοινόχρηστων φακέλων"
   },
   "lastPassEmail": {
-    "message": "Διεύθυνση ηλ. ταχυδρομείου LastPass"
+    "message": "Διεύθυνση email για το LastPass"
+  },
+  "lastPassLoginEmailRequired": {
+    "message": "Απαιτείται διεύθυνση email."
+  },
+  "lastPassLoginEmailInvalid": {
+    "message": "Εισαγάγετε μια έγκυρη διεύθυνση email."
+  },
+  "lastPassLoginPasswordRequired": {
+    "message": "Απαιτείται κωδικός πρόσβασης."
+  },
+  "lastPassLoginPasswordInvalid": {
+    "message": "Εισαγάγετε έναν έγκυρο κωδικό πρόσβασης"
+  },
+  "lastPassLoginCodeInvalid": {
+    "message": "Εισαγάγετε έναν έγκυρο κωδικό επαλήθευσης."
+  },
+  "lastPassLoginPasswordDesc": {
+    "message": "Please enter your LastPass master password."
+  },
+  "lastPassLoginCodeDesc": {
+    "message": "Εισαγάγετε τον κωδικό επαλήθευσης παρακάτω."
+  },
+  "lastPassLoginWaitingForSso": {
+    "message": "Αναμονή για έλεγχο ταυτότητας SSO"
+  },
+  "lastPassLoginWaitingForSsoDesc": {
+    "message": "Once signed in, we’ll continue your import automatically."
   },
   "importingYourAccount": {
     "message": "Εισαγωγή του λογαριασμού σας..."
+  },
+  "keeperLoginServerLabel": {
+    "message": "Server"
+  },
+  "keeperLoginEmailRequired": {
+    "message": "Απαιτείται διεύθυνση email."
+  },
+  "keeperLoginEmailInvalid": {
+    "message": "Εισαγάγετε μια έγκυρη διεύθυνση email."
+  },
+  "keeperLoginUnsupportedTwoFactor": {
+    "message": "Unsupported two-factor method. Switch methods or import manually."
+  },
+  "keeperLoginApprovalMethod": {
+    "message": "Μέθοδος έγκρισης συσκευής"
+  },
+  "keeperLoginCodeInvalid": {
+    "message": "Εισαγάγετε έναν έγκυρο κωδικό επαλήθευσης."
+  },
+  "keeperLoginCodeResent": {
+    "message": "Έγινε εκ νέου αποστολή κωδικού επαλήθευσης"
+  },
+  "keeperLoginPushSentDesc": {
+    "message": "Keeper Push notification sent to approved device."
+  },
+  "keeperLoginApprovalMethodDesc": {
+    "message": "Approve this device by selecting a method below."
+  },
+  "keeperLoginEmailCodeDesc": {
+    "message": "Please check your email and enter the verification code below."
+  },
+  "keeperLoginAuthenticatorDesc": {
+    "message": "Please enter the code from your authenticator app."
+  },
+  "keeperLoginSmsDesc": {
+    "message": "Please enter the code sent as a text message."
+  },
+  "keeperLoginPasswordDesc": {
+    "message": "Please enter your Keeper master password."
+  },
+  "keeperLoginDnaSent": {
+    "message": "Keeper DNA sent"
+  },
+  "keeperLoginDnaSentDesc": {
+    "message": "Approve the Keeper DNA notification on your device."
+  },
+  "keeperLoginCancelRequestDesc": {
+    "message": "Your approval request will be canceled. Are you sure you want to proceed?"
+  },
+  "keeperLoginAdminRequestedDesc": {
+    "message": "We’ve sent an admin approval request to your admin."
+  },
+  "keeperLoginPasswordRequired": {
+    "message": "Απαιτείται κωδικός πρόσβασης."
+  },
+  "keeperLoginPasswordInvalid": {
+    "message": "Εισαγάγετε έναν έγκυρο κωδικό πρόσβασης."
   },
   "lastPassMFARequired": {
     "message": "Απαιτείται πολυμερής ταυτοποίηση LastPass"
@@ -5662,7 +6261,7 @@
     "message": "Αναμονή ελέγχου ταυτότητας SSO"
   },
   "awaitingSSODesc": {
-    "message": "Παρακαλούμε συνεχίστε τη σύνδεση χρησιμοποιώντας τα στοιχεία της εταιρείας σας."
+    "message": "Συνεχίστε στη σύνδεση χρησιμοποιώντας τα εταιρικά διαπιστευτήριά σας."
   },
   "importDirectlyFromLastPass": {
     "message": "Εισαγωγή απευθείας από το LastPass"
@@ -5679,17 +6278,104 @@
   "lastPassYubikeyDesc": {
     "message": "Εισάγετε το YubiKey που σχετίζεται με τον λογαριασμό LastPass στη θύρα USB του υπολογιστή σας, και στη συνέχεια αγγίξτε το κουμπί του."
   },
+  "onePasswordPartialImport": {
+    "message": "Δεν ήταν δυνατή η εισαγωγή $COUNT$ στοιχείων ή θυρίδων από το 1Password",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "onePasswordCheckCredentials": {
+    "message": "An error has occurred. Check your credentials and try again."
+  },
+  "onePasswordOnlyPasswordLoginTryAgain": {
+    "message": "Only login with password is supported. Try again or use a different import method."
+  },
+  "onePasswordUnsupportedSignIn": {
+    "message": "This 1Password account uses a sign-in method that is not supported. Try again or use a different import method."
+  },
+  "enterValidEmailOrUseDifferentImportMethod": {
+    "message": "Enter a valid email address or use a different import method."
+  },
+  "onePasswordImportError": {
+    "message": "An error has occurred. Try again or use a different import method."
+  },
+  "emailIsRequired": {
+    "message": "Απαιτείται διεύθυνση email."
+  },
+  "enterValidEmailAddress": {
+    "message": "Εισαγάγετε μια έγκυρη διεύθυνση email."
+  },
+  "signInAddressIsRequired": {
+    "message": "Απαιτείται διεύθυνση σύνδεσης."
+  },
+  "enterValidSignInAddress": {
+    "message": "Εισαγάγετε μια έγκυρη διεύθυνση σύνδεσης."
+  },
+  "onePasswordSignInAddressHint": {
+    "message": "Find this in your 1Password Emergency Kit."
+  },
+  "secretKeyIsRequired": {
+    "message": "Απαιτείται μυστικό κλειδί."
+  },
+  "enterValidSecretKey": {
+    "message": "Εισαγάγετε ένα έγκυρο μυστικό κλειδί."
+  },
+  "passwordIsRequired": {
+    "message": "Απαιτείται κωδικός πρόσβασης."
+  },
+  "enterValidVerificationCode": {
+    "message": "Εισαγάγετε έναν έγκυρο κωδικό επαλήθευσης."
+  },
+  "signInAddress": {
+    "message": "Διεύθυνση σύνδεσης"
+  },
+  "onePasswordEmail": {
+    "message": "Διεύθυνση email του 1Password"
+  },
+  "onePasswordEmailHint": {
+    "message": "Enter the email you use to log in to 1Password"
+  },
+  "onePasswordEmailHintPasswordLoginOnly": {
+    "message": "Enter the email you use to log in to 1Password. Only login with password is supported."
+  },
   "secretKey": {
-    "message": "Secret key"
+    "message": "Μυστικό κλειδί"
   },
   "secretKeyAndPassword": {
-    "message": "Secret key and password"
+    "message": "Μυστικό κλειδί και κωδικός πρόσβασης"
   },
   "secretKeyAndPasswordDesc": {
     "message": "Your account is secured with a Secret Key and password. You will need to enter both to continue."
   },
+  "onePasswordSsoLogInTitle": {
+    "message": "Log in with SSO"
+  },
+  "onePasswordSsoSwitchToSignInPage": {
+    "message": "Switch to the SSO sign-in page to finish importing into Bitwarden."
+  },
+  "onePasswordSsoEncryptionKeyTransfer": {
+    "message": "Encryption key transfer"
+  },
+  "onePasswordSsoVerifyInPendingSignIns": {
+    "message": "Log in to 1Password and navigate to Pending Sign-ins to verify this request."
+  },
+  "onePasswordSsoCodeDidNotWork": {
+    "message": "That code didn't work. Check your other device for a new one."
+  },
+  "onePasswordSsoSignInClosed": {
+    "message": "The SSO sign-in page was closed before you finished signing in. Try again to continue importing."
+  },
+  "onePasswordSsoDeviceDenied": {
+    "message": "This device was not approved on your other device. Try again or use a different import method."
+  },
+  "onePasswordSsoTooManyWrongCodes": {
+    "message": "Too many incorrect verification codes. Try again or use a different import method."
+  },
   "keeperEmail": {
-    "message": "Email Keeper"
+    "message": "Διεύθυνση email για το Keeper"
   },
   "keeperEmailHint": {
     "message": "Εισαγάγετε το email που χρησιμοποιείτε για να συνδεθείτε στο Keeper"
@@ -5701,7 +6387,7 @@
     "message": "Κύριος κωδικός πρόσβασης Keeper"
   },
   "keeperMasterPasswordPrompt": {
-    "message": "Εισαγάγετε τον κύριο κωδικό πρόσβασης Keeper"
+    "message": "Εισαγάγετε τον κύριο κωδικό πρόσβασης του Keeper"
   },
   "twoFactorCodePrompt": {
     "message": "Εισαγάγετε τον κωδικό από τη μέθοδο δύο παραγόντων"
@@ -5749,7 +6435,7 @@
     "message": "Απαιτείται έλεγχος ταυτότητας Keeper"
   },
   "keeperDeviceApprovalRequired": {
-    "message": "Απαιτείται έγκριση συσκευής Keeper"
+    "message": "Απαιτείται έγκριση συσκευής από το Keeper"
   },
   "selectApprovalMethod": {
     "message": "Μέθοδοι έγκρισης"
@@ -5767,10 +6453,10 @@
     "message": "Μέθοδος δύο παραγόντων"
   },
   "emailVerification": {
-    "message": "Επαλήθευση email"
+    "message": "Επαλήθευση διεύθυνσης email"
   },
   "approvalEmailDesc": {
-    "message": "Ελέγξτε το email σας και εισαγάγετε τον κωδικό επαλήθευσης παρακάτω"
+    "message": "Ελέγξτε τα email σας και εισαγάγετε τον κωδικό επαλήθευσης παρακάτω"
   },
   "otherDeviceApprovalPushDesc": {
     "message": "Η ειδοποίηση Keeper Push στάλθηκε στην εγκεκριμένη συσκευή"
@@ -5800,7 +6486,7 @@
     "message": "Επιλέξτε πώς θέλετε να επαληθεύσετε την ταυτότητά σας."
   },
   "authenticatorAppTotp": {
-    "message": "Εφαρμογή authenticator (TOTP)"
+    "message": "Εφαρμογή ελέγχου ταυτότητας (TOTP)"
   },
   "textMessageSms": {
     "message": "Μήνυμα κειμένου (SMS)"
@@ -5923,7 +6609,7 @@
     "message": "Μόνο μία φορά"
   },
   "alwaysForThisSite": {
-    "message": "Πάντα για αυτήν την ιστοσελίδα"
+    "message": "Πάντα για αυτόν τον ιστότοπο"
   },
   "domainAddedToExcludedDomains": {
     "message": "Το $DOMAIN$ προστέθηκε στους εξαιρούμενους τομείς.",
@@ -5935,7 +6621,7 @@
     }
   },
   "commonImportFormats": {
-    "message": "Κοινοί τύποι",
+    "message": "Κοινές μορφές",
     "description": "Label indicating the most common import formats"
   },
   "uriMatchDefaultStrategyHint": {
@@ -5963,7 +6649,7 @@
     "description": "Title for dialog which asks if the user wants to proceed to a relevant browser settings page"
   },
   "confirmContinueToHelpCenter": {
-    "message": "Συνέχεια στο Κέντρο Βοήθειας;",
+    "message": "Συνέχεια στο Κέντρο βοήθειας;",
     "description": "Title for dialog which asks if the user wants to proceed to a relevant Help Center page"
   },
   "confirmContinueToHelpCenterPasswordManagementContent": {
@@ -6052,7 +6738,7 @@
     "message": "Παράλειψη"
   },
   "saveCipherAttemptSuccess": {
-    "message": "Τα στοιχεία αποθηκεύτηκαν επιτυχώς!",
+    "message": "Τα διαπιστευτήρια αποθηκεύτηκαν επιτυχώς!",
     "description": "Notification message for when saving credentials has succeeded."
   },
   "passwordSaved": {
@@ -6060,7 +6746,7 @@
     "description": "Notification message for when saving credentials has succeeded."
   },
   "updateCipherAttemptSuccess": {
-    "message": "Τα στοιχεία ενημερώθηκαν επιτυχώς!",
+    "message": "Τα διαπιστευτήρια ενημερώθηκαν επιτυχώς!",
     "description": "Notification message for when updating credentials has succeeded."
   },
   "passwordUpdated": {
@@ -6068,7 +6754,7 @@
     "description": "Notification message for when updating credentials has succeeded."
   },
   "saveCipherAttemptFailed": {
-    "message": "Σφάλμα αποθήκευσης στοιχείων. Ελέγξτε την κονσόλα για λεπτομέρειες.",
+    "message": "Σφάλμα αποθήκευσης διαπιστευτηρίων. Ελέγξτε την κονσόλα για λεπτομέρειες.",
     "description": "Notification message for when saving credentials has failed."
   },
   "success": {
@@ -6096,7 +6782,7 @@
     "message": "Αποθηκεύστε ένα αντικείμενο σύνδεσης για την αυτόματη συμπλήρωση αυτού του ιστοτόπου"
   },
   "yourVaultIsEmpty": {
-    "message": "Το θησαυ/κιό σας είναι άδειο"
+    "message": "Το θυρίδα σας είναι άδεια"
   },
   "noItemsMatchSearch": {
     "message": "Κανένα στοιχείο δεν ταιριάζει με την αναζήτησή σας"
@@ -6134,7 +6820,7 @@
     }
   },
   "viewItemTitle": {
-    "message": "Προβολή αντικειμένου - $ITEMNAME$",
+    "message": "Προβολή στοιχείου - $ITEMNAME$",
     "description": "Title for a link that opens a view for an item.",
     "placeholders": {
       "itemname": {
@@ -6198,7 +6884,7 @@
     "message": "Μεταφορά και προσθήκη"
   },
   "copyEmail": {
-    "message": "Αντιγραφή διεύθυνσης ηλ. ταχυδρομείου"
+    "message": "Αντιγραφή διεύθυνσης email"
   },
   "copyPhone": {
     "message": "Αντιγραφή τηλεφώνου"
@@ -6206,7 +6892,7 @@
   "copyAddress": {
     "message": "Αντιγραφή διεύθυνσης"
   },
-  "myItems": {
+  "myItemsV2": {
     "message": "Τα στοιχεία μου"
   },
   "adminConsole": {
@@ -6270,7 +6956,7 @@
     "message": "Σφάλμα κατά την ανάθεση φακέλου προορισμού."
   },
   "viewItemsIn": {
-    "message": "Προβολή αντικειμένων στο $NAME$",
+    "message": "Προβολή στοιχείων στο «$NAME$»",
     "description": "Button to view the contents of a folder or collection",
     "placeholders": {
       "name": {
@@ -6280,7 +6966,7 @@
     }
   },
   "backTo": {
-    "message": "Επιστροφή στο $NAME$",
+    "message": "Επιστροφή στο «$NAME$»",
     "description": "Navigate back to a previous folder or collection",
     "placeholders": {
       "name": {
@@ -6316,7 +7002,7 @@
     "message": "Νέο"
   },
   "removeItem": {
-    "message": "Αφαίρεση $NAME$",
+    "message": "Αφαίρεση του «$NAME$»",
     "description": "Remove a selected option, such as a folder or collection",
     "placeholders": {
       "name": {
@@ -6359,7 +7045,7 @@
     }
   },
   "myFolderAriaLabel": {
-    "message": "Ο φάκελός μου $NAME$",
+    "message": "Ο φάκελός μου «$NAME$»",
     "placeholders": {
       "name": {
         "content": "$1",
@@ -6386,7 +7072,7 @@
     }
   },
   "vaultAriaLabel": {
-    "message": "Θησαυροφυλάκιο $NAME$",
+    "message": "Θυρίδα «$NAME$»",
     "placeholders": {
       "name": {
         "content": "$1",
@@ -6429,7 +7115,7 @@
     "message": "Το μέγιστο μέγεθος αρχείου είναι 500 MB"
   },
   "deleteAttachmentName": {
-    "message": "Διαγραφή συνημμένου $NAME$",
+    "message": "Διαγραφή συνημμένου «$NAME$»",
     "placeholders": {
       "name": {
         "content": "$1",
@@ -6438,7 +7124,7 @@
     }
   },
   "downloadAttachmentName": {
-    "message": "Λήψη $NAME$",
+    "message": "Λήψη του «$NAME$»",
     "placeholders": {
       "name": {
         "content": "$1",
@@ -6477,7 +7163,7 @@
     "message": "Λήψη στο AppStore"
   },
   "permanentlyDeleteAttachmentConfirmation": {
-    "message": "Είστε σίγουροι ότι θέλετε να διαγράψετε οριστικά αυτό το συνημμένο;"
+    "message": "Θέλετε σίγουρα να διαγράψετε οριστικά αυτό το συνημμένο;"
   },
   "premium": {
     "message": "Premium"
@@ -6486,19 +7172,19 @@
     "message": "Ξεκλειδώστε τις αναφορές, την πρόσβαση έκτακτης ανάγκης και περισσότερες λειτουργίες ασφαλείας με το Premium."
   },
   "freeOrgsCannotUseAttachments": {
-    "message": "Οι δωρεάν οργανισμοί δεν μπορούν να χρησιμοποιήσουν συνημμένα"
+    "message": "Οι δωρεάν οργανισμοί δεν μπορούν να χρησιμοποιούν συνημμένα"
   },
   "filters": {
     "message": "Φίλτρα"
   },
   "filterVault": {
-    "message": "Φίλτρο θησαυ/κιου"
+    "message": "Φίλτρο θυρίδας"
   },
   "filterApplied": {
-    "message": "Ένα φίλτρο εφαρμόστηκε"
+    "message": "Εφαρμόστηκε ένα φίλτρο"
   },
   "filterAppliedPlural": {
-    "message": "$COUNT$ φίλτρα εφαρμόστηκαν",
+    "message": "Εφαρμόστηκαν $COUNT$ φίλτρα",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -6507,7 +7193,7 @@
     }
   },
   "personalDetails": {
-    "message": "Προσωπικές πληροφορίες"
+    "message": "Προσωπικά στοιχεία"
   },
   "identification": {
     "message": "Στοιχεία ταυτοποίησης"
@@ -6532,7 +7218,7 @@
     "message": "Διαπιστευτήρια σύνδεσης"
   },
   "authenticatorKey": {
-    "message": "Κλειδί αυθεντικοποίησης"
+    "message": "Κλειδί ελέγχου ταυτότητας"
   },
   "autofillOptions": {
     "message": "Επιλογές αυτόματης συμπλήρωσης"
@@ -6550,12 +7236,13 @@
       }
     }
   },
-  "appUri": {
-    "message": "Εφαρμογή (URI)"
+  "desktopApp": {
+    "message": "Εφαρμογή υπολογιστή",
+    "description": "Label for a field that shows an application installed on the computer that the item is paired with. Also the menu option that adds one."
   },
-  "appUriCount": {
-    "message": "Εφαρμογή (URI) $COUNT$",
-    "description": "Label for an input field that contains an app URI. The input field is part of a list of fields, and the count indicates the position of the field in the list.",
+  "desktopAppCount": {
+    "message": "Desktop app $COUNT$",
+    "description": "Label for a field that shows an application installed on the computer that the item is paired with. The field is part of a list of fields, and the count indicates the position of the field in the list.",
     "placeholders": {
       "count": {
         "content": "$1",
@@ -6563,17 +7250,18 @@
       }
     }
   },
+  "invalidAppPairing": {
+    "message": "Invalid app pairing",
+    "description": "Shown instead of an application name when the saved desktop app pairing is invalid."
+  },
   "websiteAdded": {
-    "message": "Η ιστοσελίδα προστέθηκε"
+    "message": "Ο ιστότοπος προστέθηκε"
   },
   "addWebsite": {
     "message": "Προσθήκη ιστοτόπου"
   },
   "addWebsiteOrApp": {
-    "message": "Προσθήκη ιστότοπου ή εφαρμογής"
-  },
-  "app": {
-    "message": "Εφαρμογή"
+    "message": "Προσθήκη ιστοτόπου ή εφαρμογής"
   },
   "deleteWebsite": {
     "message": "Διαγραφή ιστοτόπου"
@@ -6674,7 +7362,7 @@
     "message": "Μόνο τα μέλη του θησαυροφυλακίου με πρόσβαση σε αυτούς τους κοινόχρηστους φακέλους θα μπορούν να δουν τα στοιχεία."
   },
   "bulkCollectionAssignmentWarning": {
-    "message": "Έχετε επιλέξει $TOTAL_COUNT$ αντικείμενα. Δεν μπορείτε να ενημερώσετε τα $READONLY_COUNT$ αντικείμενα επειδή δεν έχετε δικαιώματα επεξεργασίας.",
+    "message": "Έχετε επιλέξει $TOTAL_COUNT$ στοιχεία. Δεν μπορείτε να ενημερώσετε $READONLY_COUNT$ από τα στοιχεία επειδή δεν έχετε δικαιώματα επεξεργασίας.",
     "placeholders": {
       "total_count": {
         "content": "$1",
@@ -6716,7 +7404,7 @@
     "message": "Επεξεργασία πεδίου"
   },
   "editFieldLabel": {
-    "message": "Επεξεργασία $LABEL$",
+    "message": "Επεξεργασία του «$LABEL$»",
     "placeholders": {
       "label": {
         "content": "$1",
@@ -6725,7 +7413,7 @@
     }
   },
   "deleteCustomField": {
-    "message": "Διαγραφή $LABEL$",
+    "message": "Διαγραφή του «$LABEL$»",
     "placeholders": {
       "label": {
         "content": "$1",
@@ -6734,7 +7422,7 @@
     }
   },
   "fieldAdded": {
-    "message": "$LABEL$ προστέθηκε",
+    "message": "Το πεδίο «$LABEL$» προστέθηκε",
     "placeholders": {
       "label": {
         "content": "$1",
@@ -6775,13 +7463,13 @@
     "message": "Επιλέξτε συλλογές για ανάθεση"
   },
   "personalItemTransferWarningSingular": {
-    "message": "1 αντικείμενο θα μεταφερθεί μόνιμα στον επιλεγμένο οργανισμό. Δε θα κατέχετε πλέον αυτό το αντικείμενο."
+    "message": "1 στοιχείο θα μεταφερθεί οριστικά στον επιλεγμένο οργανισμό. Δεν θα είστε πλέον κάτοχος αυτού του στοιχείου."
   },
   "personalItemVaultTransferWarningSingular": {
-    "message": "1 στοιχείο θα μεταφερθεί οριστικά στο επιλεγμένο θησαυροφυλάκιο. Δεν θα είστε πλέον κάτοχος αυτού του στοιχείου."
+    "message": "1 στοιχείο θα μεταφερθεί οριστικά στην επιλεγμένη θυρίδα. Δεν θα είστε πλέον κάτοχος αυτού του στοιχείου."
   },
   "personalItemsTransferWarningPlural": {
-    "message": "$PERSONAL_ITEMS_COUNT$ αντικείμενα θα μεταφερθούν μόνιμα στον επιλεγμένο οργανισμό. Δε θα κατέχετε πλέον αυτά τα αντικείμενα.",
+    "message": "$PERSONAL_ITEMS_COUNT$ στοιχεία θα μεταφερθούν οριστικά στον επιλεγμένο οργανισμό. Δεν θα είστε πλέον ιδιοκτήτης αυτών των στοιχείων.",
     "placeholders": {
       "personal_items_count": {
         "content": "$1",
@@ -6827,28 +7515,28 @@
     "message": "Οι κοινόχρηστοι φάκελοι προστέθηκαν με επιτυχία"
   },
   "itemMovedToCollection": {
-    "message": "Το στοιχείο μετακινήθηκε στη συλλογή"
+    "message": "Το στοιχείο μετακινήθηκε σε συλλογή"
   },
   "itemAddedToSharedFolder": {
-    "message": "Το στοιχείο προστέθηκε στον κοινόχρηστο φάκελο"
+    "message": "Το στοιχείο προστέθηκε σε κοινόχρηστο φάκελο"
   },
   "itemMovedToCollections": {
-    "message": "Το στοιχείο μετακινήθηκε στις συλλογές"
+    "message": "Το στοιχείο μετακινήθηκε σε συλλογές"
   },
   "itemAddedToSharedFolders": {
-    "message": "Το στοιχείο προστέθηκε στους κοινόχρηστους φακέλους"
+    "message": "Το στοιχείο προστέθηκε σε κοινόχρηστους φακέλους"
   },
   "itemsMovedToCollection": {
-    "message": "Τα στοιχεία μετακινήθηκαν στη συλλογή"
+    "message": "Τα στοιχεία μετακινήθηκαν σε συλλογή"
   },
   "itemsAddedToSharedFolder": {
-    "message": "Τα στοιχεία προστέθηκαν στον κοινόχρηστο φάκελο"
+    "message": "Τα στοιχεία προστέθηκαν σε κοινόχρηστο φάκελο"
   },
   "itemsMovedToCollections": {
-    "message": "Τα στοιχεία μετακινήθηκαν στις συλλογές"
+    "message": "Τα στοιχεία μετακινήθηκαν σε συλλογές"
   },
   "itemsAddedToSharedFolders": {
-    "message": "Τα στοιχεία προστέθηκαν στους κοινόχρηστους φακέλους"
+    "message": "Τα στοιχεία προστέθηκαν σε κοινόχρηστους φακέλους"
   },
   "itemAssignedToCollections": {
     "message": "Το στοιχείο ανατέθηκε σε συλλογές"
@@ -6916,7 +7604,7 @@
     "message": "Εμφάνιση πλήθους προτάσεων αυτόματης συμπλήρωσης συνδέσεων στο εικονίδιο της επέκτασης"
   },
   "accountAccessRequested": {
-    "message": "Ζητήθηκε πρόσβαση λογαριασμού"
+    "message": "Ζητήθηκε πρόσβαση στον λογαριασμό"
   },
   "confirmAccessAttempt": {
     "message": "Επιβεβαίωση απόπειρας πρόσβασης για το $EMAIL$",
@@ -6934,7 +7622,7 @@
     "message": "Προεπιλογή συστήματος"
   },
   "enterprisePolicyRequirementsApplied": {
-    "message": "Οι απαιτήσεις της πολιτικής για επιχειρήσεις έχουν εφαρμοστεί σε αυτήν τη ρύθμιση"
+    "message": "Οι απαιτήσεις της εταιρικής πολιτικής έχουν εφαρμοστεί σε αυτήν τη ρύθμιση"
   },
   "sshPrivateKey": {
     "message": "Ιδιωτικό κλειδί"
@@ -7159,7 +7847,7 @@
     "description": "Represents the ' key in screen reader content as a readable word"
   },
   "lessThanCharacterDescriptor": {
-    "message": "Λιγότερο από",
+    "message": "Μικρότερο από",
     "description": "Represents the < key in screen reader content as a readable word"
   },
   "greaterThanCharacterDescriptor": {
@@ -7195,7 +7883,7 @@
     "message": "Πυκνή προβολή"
   },
   "extensionWidth": {
-    "message": "Πλάτος εφαρμογής"
+    "message": "Πλάτος επέκτασης"
   },
   "wide": {
     "message": "Φαρδύ"
@@ -7253,9 +7941,6 @@
   },
   "vulnerablePassword": {
     "message": "Ευάλωτος κωδικός πρόσβασης."
-  },
-  "changeNow": {
-    "message": "Αλλαγή τώρα"
   },
   "settingsVaultOptions": {
     "message": "Επιλογές θυρίδας"
@@ -7342,7 +8027,7 @@
     "message": "Κλείσιμο καρτέλας"
   },
   "phishingPageContinueV2": {
-    "message": "Συνέχεια σε αυτόν τον ιστότοπο (δεν συνιστάται)"
+    "message": "Συνέχεια στον ιστότοπο (δεν συνιστάται)"
   },
   "phishingPageExplanation1": {
     "message": "Αυτός ο ιστότοπος βρέθηκε στο ",
@@ -7644,7 +8329,7 @@
     "message": "Θέλετε σίγουρα να αποχωρήσετε;"
   },
   "leaveConfirmationDialogContentOne": {
-    "message": "Αν αρνηθείτε, τα προσωπικά σας στοιχεία θα παραμείνουν στον λογαριασμό σας, αλλά θα χάσετε την πρόσβαση σε κοινόχρηστα στοιχεία και λειτουργίες οργανισμού."
+    "message": "Εάν αρνηθείτε, τα προσωπικά σας στοιχεία θα παραμείνουν στον λογαριασμό σας, αλλά θα χάσετε την πρόσβαση σε κοινόχρηστα στοιχεία και λειτουργίες του οργανισμού."
   },
   "leaveConfirmationDialogContentTwo": {
     "message": "Επικοινωνήστε με τον διαχειριστή σας για να ανακτήσετε την πρόσβαση."
@@ -7661,8 +8346,8 @@
   "howToManageMyVault": {
     "message": "Πώς διαχειρίζομαι το θησαυροφυλάκιό μου;"
   },
-  "transferItemsToOrganizationTitle": {
-    "message": "Μεταφορά στοιχείων στο $ORGANIZATION$",
+  "transferYourItemsToOrganizationTitle": {
+    "message": "Transfer your items to $ORGANIZATION$",
     "placeholders": {
       "organization": {
         "content": "$1",
@@ -7670,17 +8355,14 @@
       }
     }
   },
-  "transferItemsToOrganizationDescription": {
-    "message": "Ο οργανισμός $ORGANIZATION$ απαιτεί όλα τα στοιχεία να ανήκουν στον οργανισμό για ασφάλεια και συμμόρφωση.",
+  "transferItemsToOrganizationRequiredDescription": {
+    "message": "$ORGANIZATION$ now requires all member items to be owned by the organization. Your personal items will move to a folder called My items that only you can see.",
     "placeholders": {
       "organization": {
         "content": "$1",
         "example": "My Org Name"
       }
     }
-  },
-  "transferItemsToOrganizationAction": {
-    "message": "Κάντε κλικ στο accept για να μεταφέρετε την κυριότητα των στοιχείων σας."
   },
   "openTransferItemsHelpArticle": {
     "message": "Άνοιγμα άρθρου βοήθειας για τη μεταφορά στοιχείων"
@@ -7743,17 +8425,11 @@
   "sharedUnlock": {
     "message": "Κοινόχρηστο ξεκλείδωμα"
   },
-  "sharedUnlockWithDesktop": {
-    "message": "Κοινή χρήση ξεκλειδώματος με Desktop"
+  "syncUnlockWithDesktop1": {
+    "message": "Synchronize unlock with desktop"
   },
-  "sharedUnlockWithDesktopDescription": {
-    "message": "Όταν είναι ενεργοποιημένο, η κατάσταση ξεκλειδώματος θα κοινοποιείται στην εφαρμογή Bitwarden Desktop."
-  },
-  "sharedUnlockWithWeb": {
-    "message": "Κοινή χρήση ξεκλειδώματος με web vault"
-  },
-  "sharedUnlockWithWebDescription": {
-    "message": "Όταν είναι ενεργοποιημένο, η κατάσταση ξεκλειδώματος θα κοινοποιείται στα web vault του Bitwarden."
+  "syncUnlockWithDesktopDescription1": {
+    "message": "The Bitwarden browser extension and desktop app lock and unlock together. Biometrics will be used if available."
   },
   "sharedUnlockUnavailableUntrustedDevice": {
     "message": "Το κοινόχρηστο ξεκλείδωμα δεν είναι διαθέσιμο επειδή επιλέξατε να μην θυμάστε αυτή τη συσκευή. Για να ενεργοποιήσετε αυτή τη ρύθμιση, δοκιμάστε να συνδεθείτε ξανά."
@@ -7947,8 +8623,8 @@
     "message": "Αυτό το Send θα λήξει αυτόματα στην καθορισμένη ημερομηνία διαγραφής",
     "description": "'Send' is a noun and the name of a feature called 'Bitwarden Send'. It should not be translated."
   },
-  "errorImportingMyItemsMultiCollection": {
-    "message": "Δεν μπορείτε να εισαγάγετε στοιχεία στα Στοιχεία μου που αποτελούν μέρος πολλαπλών συλλογών"
+  "errorImportingMyItemsMultiCollectionV2": {
+    "message": "You cannot import items into My items that are part of multiple collections"
   },
   "cannotSaveItemNoConfirmedOrgs": {
     "message": "Δεν είναι δυνατή η αποθήκευση στοιχείου. Πρέπει να είστε επιβεβαιωμένος στον οργανισμό για να αποθηκεύετε στοιχεία."
@@ -8101,7 +8777,7 @@
     "description": "Short status meaning the vault health scan is underway, used where a completion percentage is not known."
   },
   "healthScanFailed": {
-    "message": "Κάτι πήγε λάθος",
+    "message": "Κάτι πήγε στραβά",
     "description": "Heading shown when the vault health scan did not complete."
   },
   "healthScanFailedDescription": {
@@ -8132,6 +8808,15 @@
   "passwordHasAdditionalRisks": {
     "message": "Αυτός ο κωδικός πρόσβασης έχει πρόσθετους κινδύνους:"
   },
+  "excludeFromList": {
+    "message": "Εξαίρεση από τη λίστα"
+  },
+  "excludeFromListDesc": {
+    "message": "Excluding doesn’t fix the risk to your password. To protect your account, change your password first."
+  },
+  "excludeAnyway": {
+    "message": "Εξαίρεση ούτως ή άλλως"
+  },
   "reused": {
     "message": "Επαναχρησιμοποιημένος",
     "description": "ex. A password that is reused across multiple logins."
@@ -8156,7 +8841,7 @@
     "message": "Όλοι οι κωδικοί πρόσβασής σας είναι μοναδικοί."
   },
   "youreAllSet": {
-    "message": "Είστε έτοιμοι!"
+    "message": "Όλα έτοιμα!"
   },
   "permissions": {
     "message": "Δικαιώματα"
@@ -8185,7 +8870,7 @@
     "description": "Description explaining that recipients must verify their email before viewing a shared vault item"
   },
   "shareLinkExpiryHint": {
-    "message": "Αυτός ο σύνδεσμος λήγει μετά από αυτή την ημερομηνία, αλλά οι παραλήπτες μπορεί να διατηρήσουν πληροφορίες που κοινοποιήθηκαν προηγουμένως. Δημιουργήστε ξανά το διαπιστευτήριο για ανάκληση πρόσβασης.",
+    "message": "Αυτός ο σύνδεσμος λήγει μετά από αυτήν την ημερομηνία, αλλά οι παραλήπτες μπορεί να διατηρήσουν πληροφορίες που κοινοποιήθηκαν στο παρελθόν. Δημιουργήστε ξανά το διαπιστευτήριο για να ανακαλέσετε την πρόσβαση.",
     "description": "Hint text explaining share link expiry behavior and how to revoke access"
   },
   "linkExpiresAfter": {
@@ -8251,5 +8936,555 @@
   },
   "unknownCipher": {
     "message": "Άγνωστο στοιχείο, ίσως χρειαστεί να ζητήσετε άδεια για πρόσβαση σε αυτό το στοιχείο."
+  },
+  "viewSharedItem": {
+    "message": "Προβολή κοινόχρηστου στοιχείου"
+  },
+  "copyShareLink": {
+    "message": "Copy share link"
+  },
+  "unableToDetermineItemId": {
+    "message": "Unable to determine item ID"
+  },
+  "newExperienceDialogTitle": {
+    "message": "Το Bitwarden διαθέτει νέα εμφάνιση",
+    "description": "Title of the dialog that introduces the redesigned vault to existing users."
+  },
+  "newExperienceDialogDesc": {
+    "message": "Better experience, same trusted security. The Bitwarden vault has been redesigned based on your feedback, so things are easier to find and work like you'd expect.",
+    "description": "Body copy of the dialog that introduces the redesigned vault to existing users."
+  },
+  "newExperienceDialogImgAlt": {
+    "message": "Μια προεπισκόπηση της ανασχεδιασμένης θυρίδας του Bitwarden.",
+    "description": "Alt text for the screenshot shown in the dialog that introduces the redesigned vault."
+  },
+  "exploreTheNewVault": {
+    "message": "Εξερευνήστε τη νέα θυρίδα",
+    "description": "Button that closes the dialog introducing the redesigned vault."
+  },
+  "coachmarkStepsIndicator": {
+    "message": "$CURRENT$ από $TOTAL$",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "1"
+      },
+      "total": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "coachmarkSwitchVaultsTitle": {
+    "message": "Switch between vaults"
+  },
+  "coachmarkVaultSwitcherDescription": {
+    "message": "With the new vault switcher, you can quickly see personal items or items in a vault you share with others."
+  },
+  "coachmarkFiltersTitle": {
+    "message": "Mix and match filters"
+  },
+  "coachmarkFiltersDescription": {
+    "message": "Select multiple filters at once to narrow down to exactly the results you want. They'll stay applied even when you navigate away."
+  },
+  "coachmarkSharedFoldersTitle": {
+    "message": "Collections and folders have new names"
+  },
+  "coachmarkSharedFoldersDescription": {
+    "message": "Same features, clearer names. Collections are now called shared folders. Folders are now My folders."
+  },
+  "customize": {
+    "message": "Προσαρμογή"
+  },
+  "customizeYourView": {
+    "message": "Customize your view"
+  },
+  "showColumns": {
+    "message": "Εμφάνιση στηλών"
+  },
+  "resetToDefault": {
+    "message": "Επαναφορά προεπιλογών"
+  },
+  "fillLoginPopUpPromptsLabel": {
+    "message": "Fill browser login pop-up prompts",
+    "description": "Label for the login item setting that lets the browser extension fill the username and password prompt that a browser shows for HTTP authentication"
+  },
+  "fillLoginPopUpPromptsTitle": {
+    "message": "Filling pop-up prompts",
+    "description": "Title of the warning shown before turning on the setting that fills browser login pop-up prompts"
+  },
+  "fillLoginPopUpPromptsWarning": {
+    "message": "When this setting is on, the browser may use your credentials again without prompting after the first fill.",
+    "description": "Warning shown before turning on the setting that fills browser login pop-up prompts"
+  },
+  "fillLoginPopUpPromptsHelpArticleSignpost": {
+    "message": "Learn more about filling pop-up prompts (opens in a new tab)",
+    "description": "Accessible label for the Learn more link in the warning about filling browser login pop-up prompts"
+  },
+  "fillLoginPopUpPromptsLogInTo": {
+    "message": "Log in to $ORIGIN$",
+    "description": "Title of the window that asks which login to use for a website's browser login pop-up prompt",
+    "placeholders": {
+      "origin": {
+        "content": "$1",
+        "example": "https://intranet.example.com"
+      }
+    }
+  },
+  "fillLoginPopUpPromptsChooseLogin": {
+    "message": "Choose a login for $ORIGIN$",
+    "description": "Label for the list of logins offered for a website's browser login pop-up prompt",
+    "placeholders": {
+      "origin": {
+        "content": "$1",
+        "example": "https://intranet.example.com"
+      }
+    }
+  },
+  "fillLoginPopUpPromptsUseBrowserInstead": {
+    "message": "Use browser instead",
+    "description": "Button that closes the Bitwarden window and shows the browser's own login pop-up prompt instead"
+  },
+  "vaultItem": {
+    "message": "Vault item"
+  },
+  "pamStartLeaseErrorWindowNotStarted": {
+    "message": "The approved access window has not started yet."
+  },
+  "pamStartLeaseErrorWindowEnded": {
+    "message": "The approved access window has already ended."
+  },
+  "pamStartLeaseErrorNotApproved": {
+    "message": "This request has not been approved yet."
+  },
+  "pamStartLeaseErrorNoLongerActivatable": {
+    "message": "This request can no longer be activated."
+  },
+  "pamStartLeaseErrorAlreadyUsed": {
+    "message": "This request's access has already been used and is no longer active."
+  },
+  "pamStartLeaseErrorSingleActiveAccess": {
+    "message": "Only 1 user can have active access to this item at a time. Try again once the current access ends."
+  },
+  "pamStartLeaseErrorNetworkNotPermitted": {
+    "message": "Η πρόσβαση σε αυτό το στοιχείο δεν επιτρέπεται από το τρέχον δίκτυό σας."
+  },
+  "pamStartLeaseErrorTimeNotPermitted": {
+    "message": "Η πρόσβαση σε αυτό το στοιχείο δεν επιτρέπεται αυτήν τη στιγμή."
+  },
+  "pamStartLeaseErrorNotPermitted": {
+    "message": "Η πρόσβαση σε αυτό το στοιχείο δεν επιτρέπεται αυτήν τη στιγμή."
+  },
+  "requestAccessModalAlreadyApproved": {
+    "message": "You already have an approved request for this item."
+  },
+  "requestAccessModalAlreadyPending": {
+    "message": "You already have a pending request for this item."
+  },
+  "pamLeaseExpires": {
+    "message": "Λήγει στις $DATE$ στις $TIME$",
+    "placeholders": {
+      "date": {
+        "content": "$1",
+        "example": "Nov 3, 2026"
+      },
+      "time": {
+        "content": "$2",
+        "example": "4:15 pm"
+      }
+    }
+  },
+  "pamLeaseExpiresToday": {
+    "message": "Λήγει σήμερα στις $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "4:15 pm"
+      }
+    }
+  },
+  "pamStartLeaseButton": {
+    "message": "Έναρξη πρόσβασης"
+  },
+  "pamStartLeaseSuccess": {
+    "message": "Access started."
+  },
+  "pamStartLeaseError": {
+    "message": "Couldn't start access."
+  },
+  "pamEndLeaseButton": {
+    "message": "Τερματισμός πρόσβασης"
+  },
+  "pamEndLeaseTitle": {
+    "message": "Τερματισμός πρόσβασης;"
+  },
+  "pamEndLeaseConfirm": {
+    "message": "This immediately revokes your access. This action cannot be undone."
+  },
+  "pamEndLeaseSuccess": {
+    "message": "Access ended."
+  },
+  "pamExtendLeaseButtonV2": {
+    "message": "Παράταση πρόσβασης"
+  },
+  "pamExtendLeaseDialogTitle": {
+    "message": "Παράταση πρόσβασης"
+  },
+  "pamExtendLeaseDurationLabel": {
+    "message": "Διάρκεια παράτασης"
+  },
+  "pamExtendLeaseReasonLabel": {
+    "message": "Αιτία"
+  },
+  "pamExtendLeaseSuccess": {
+    "message": "Η πρόσβαση παρατάθηκε."
+  },
+  "pamExtendLeaseError": {
+    "message": "Couldn't extend access."
+  },
+  "pamExtendLeaseEnded": {
+    "message": "Your access ended before it could be extended. The request is in your history."
+  },
+  "pamAccessBadgePrivileged": {
+    "message": "Privileged"
+  },
+  "pamAccessBadgePending": {
+    "message": "Pending approval"
+  },
+  "pamAccessBadgeUnavailable": {
+    "message": "Unavailable"
+  },
+  "pamAccessBadgeReady": {
+    "message": "Έτοιμο προς χρήση"
+  },
+  "pamAccessBadgeTimeLeft": {
+    "message": "Απομένουν $DURATION$",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "18m"
+      }
+    }
+  },
+  "pamAccessBadgeEndingSoon": {
+    "message": "Λήγει σύντομα • Απομένουν $DURATION$",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "4m"
+      }
+    }
+  },
+  "pamAccessBadgeEnded": {
+    "message": "Η συνεδρία έληξε"
+  },
+  "pamActiveLeaseBannerTitleV2": {
+    "message": "Ενεργή πρόσβαση • Απομένουν $DURATION$",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "20 days"
+      }
+    }
+  },
+  "pamActiveLeaseBannerEndingSoonTitleV2": {
+    "message": "Ending soon • $DURATION$ left",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "4 minutes"
+      }
+    }
+  },
+  "pamPendingRequestBannerHeading": {
+    "message": "Access request pending approval"
+  },
+  "pamPendingSubmittedJustNow": {
+    "message": "Υποβλήθηκε μόλις τώρα"
+  },
+  "pamPendingSubmittedAgo": {
+    "message": "Submitted $WHEN$",
+    "placeholders": {
+      "when": {
+        "content": "$1",
+        "example": "5 minutes ago"
+      }
+    }
+  },
+  "pamPrivilegedCredentialsHeading": {
+    "message": "Privileged credentials"
+  },
+  "pamLicenseNeededTooltip": {
+    "message": "Privileged Controls license needed",
+    "description": "Tooltip on the disabled Request access button of a member without a Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
+  },
+  "pamRequestToUse": {
+    "message": "Αίτημα για χρήση"
+  },
+  "pamUnavailableToRequest": {
+    "message": "Unavailable to request",
+    "description": "Subtitle of a vault row for a privileged item that cannot be requested right now, for example because another member holds it."
+  },
+  "pamExtendAccessMenuItem": {
+    "message": "Παράταση πρόσβασης",
+    "description": "Overflow menu action on a vault row that extends the member's active access to a privileged item."
+  },
+  "pamAccessBadgeLessThanMinuteLeft": {
+    "message": "Απομένει <1 λεπτό",
+    "description": "Badge for a vault item whose access ends in under a minute."
+  },
+  "controlledAccess": {
+    "message": "Ελεγχόμενη πρόσβαση"
+  },
+  "pamControlledAccessFilterActive": {
+    "message": "Σε χρήση"
+  },
+  "pamControlledAccessFilterEndingSoon": {
+    "message": "Λήγει σύντομα"
+  },
+  "pamEndedBannerHeading": {
+    "message": "Η πρόσβασή σας έχει λήξει"
+  },
+  "pamEndedBannerBody": {
+    "message": "The lease for this credential expired. This credential will be rotated now that your access has ended."
+  },
+  "pamUnavailableBannerHeading": {
+    "message": "You can't request access right now"
+  },
+  "pamUnavailableBannerBody": {
+    "message": "This credential's access rule doesn't allow requests from your current network or at this time."
+  },
+  "pamApprovedRequestBannerHeadingV2": {
+    "message": "Έτοιμο προς χρήση"
+  },
+  "pamApprovedAccessUntilToday": {
+    "message": "You can access this credential until $TIME$ today.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "4:45 PM"
+      }
+    }
+  },
+  "pamApprovedAccessUntil": {
+    "message": "You can access this credential until $TIME$ on $DATE$.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "4:45 PM"
+      },
+      "date": {
+        "content": "$2",
+        "example": "Nov 6, 2026"
+      }
+    }
+  },
+  "pamRequestAccessBannerBody": {
+    "message": "Credentials are masked until access is granted."
+  },
+  "pamRequestAccessBannerHeading": {
+    "message": "Μπορείτε να ζητήσετε πρόσβαση"
+  },
+  "pamUnlicensedBannerHeadingV2": {
+    "message": "You need a Privileged Controls license to use this item",
+    "description": "Heading of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
+  },
+  "pamUnlicensedBannerRequestUnavailable": {
+    "message": "Requesting access is not available while unlicensed.",
+    "description": "Explains to a member without a Privileged Controls license why no request button is offered on a privileged item."
+  },
+  "pamUnlicensedBannerBodyV2": {
+    "message": "Ask your admin to activate your license.",
+    "description": "Body of the message shown on a privileged item to a member who has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
+  },
+  "pamLeaseErrorUnlicensed": {
+    "message": "A Privileged Controls license is required. Ask your admin to activate your license.",
+    "description": "Toast shown when starting or extending privileged access fails because the member has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated."
+  },
+  "pamRequestAccessBannerMaxDuration": {
+    "message": "Πρόσβαση για έως και $DURATION$",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "1 day"
+      }
+    }
+  },
+  "pamRequestAccessBannerMaxDurationInstantApproval": {
+    "message": "Access for up to $DURATION$. If you meet the conditions, you’ll get instant approval.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "1 day"
+      }
+    }
+  },
+  "pamRequestAccessButton": {
+    "message": "Αίτημα πρόσβασης"
+  },
+  "pamRequestSlotTaken": {
+    "message": "Someone else has access to this item right now. You can request access, but you won't be able to start it until they're done."
+  },
+  "pamRequestSlotTakenUntil": {
+    "message": "Someone else has access to this item right now. You can request access, but you won't be able to start it until $TIME$.",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "8/31/26, 10:52 AM"
+      }
+    }
+  },
+  "pendingStateCancelRequest": {
+    "message": "Ακύρωση αιτήματος"
+  },
+  "pamKeepRequest": {
+    "message": "Διατήρηση αιτήματος"
+  },
+  "pamCancelRequestTitle": {
+    "message": "Ακύρωση αιτήματος πρόσβασης"
+  },
+  "pamCancelRequestPendingConfirm": {
+    "message": "This withdraws your request before an approver has decided on it. You can submit a new request at any time."
+  },
+  "pamCancelRequestApprovedConfirm": {
+    "message": "This gives up access that has already been approved. You can submit a new request, but it will need to be approved again."
+  },
+  "pamCancelRequestCanceledToast": {
+    "message": "Το αίτημα ακυρώθηκε"
+  },
+  "pendingStateCancelError": {
+    "message": "Couldn't cancel the request."
+  },
+  "requestAccessModalSubmitV2": {
+    "message": "Αποστολή αιτήματος"
+  },
+  "requestAccessModalDurationV2": {
+    "message": "Πόσο καιρό τη χρειάζεστε;"
+  },
+  "requestAccessModalDurationHint": {
+    "message": "You'll get a notification once approved. Your time only counts down once you start using this credential."
+  },
+  "requestAccessModalDetailsHeading": {
+    "message": "Λεπτομέρειες αιτήματος"
+  },
+  "requestAccessModalStartDate": {
+    "message": "Ημερομηνία έναρξης"
+  },
+  "requestAccessModalStart": {
+    "message": "Ώρα έναρξης"
+  },
+  "requestAccessModalEndDate": {
+    "message": "Ημερομηνία λήξης"
+  },
+  "requestAccessModalEnd": {
+    "message": "Ώρα λήξης"
+  },
+  "requestAccessModalEndNotAfterStart": {
+    "message": "Η λήξη πρέπει να είναι μετά την έναρξη."
+  },
+  "requestAccessModalStartNow": {
+    "message": "$TIME$ (τώρα)",
+    "placeholders": {
+      "time": {
+        "content": "$1",
+        "example": "10:57 AM"
+      }
+    }
+  },
+  "requestAccessModalCustomOption": {
+    "message": "Προσαρμοσμένη ώρα…"
+  },
+  "requestAccessModalCustomEndOption": {
+    "message": "Custom end date and time…"
+  },
+  "requestAccessModalShowStartPresets": {
+    "message": "Εμφάνιση προτεινόμενων ωρών έναρξης"
+  },
+  "requestAccessModalShowEndPresets": {
+    "message": "Πίσω στις προτεινόμενες διάρκειες"
+  },
+  "requestAccessModalDurationUntil": {
+    "message": "$DURATION$, μέχρι $END$",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "4 hours"
+      },
+      "end": {
+        "content": "$2",
+        "example": "2:57 PM"
+      }
+    }
+  },
+  "requestAccessModalWindowSummary": {
+    "message": "Requesting $DURATION$ of access: $START$ – $END$",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "2 days, 22 hours"
+      },
+      "start": {
+        "content": "$2",
+        "example": "Tue, Sep 29, 10:57 AM"
+      },
+      "end": {
+        "content": "$3",
+        "example": "Thu, Oct 1, 9:00 AM"
+      }
+    }
+  },
+  "requestAccessModalWindowInPast": {
+    "message": "The requested window has already ended. Pick a later date or time."
+  },
+  "requestAccessModalWindowExceedsMax": {
+    "message": "The window can't exceed $DURATION$.",
+    "placeholders": {
+      "duration": {
+        "content": "$1",
+        "example": "30 minutes"
+      }
+    }
+  },
+  "requestAccessModalReasonRequiredV2": {
+    "message": "Γιατί τη χρειάζεστε;"
+  },
+  "requestAccessModalReasonOptionalV2": {
+    "message": "Γιατί τη χρειάζεστε;"
+  },
+  "requestAccessModalReasonPlaceholderV2": {
+    "message": "e.g., Quarterly audit, need to run a few read-only queries"
+  },
+  "requestAccessModalAutomaticReasonHintV2": {
+    "message": "Visible to your approver and saved to the audit log."
+  },
+  "requestAccessModalHumanReasonHintV2": {
+    "message": "Visible to your approver and saved to the audit log."
+  },
+  "requestAccessModalGenericError": {
+    "message": "Δεν ήταν δυνατή η αίτηση πρόσβασης. Δοκιμάστε ξανά."
+  },
+  "requestAccessModalAlreadyActive": {
+    "message": "Έχετε ήδη ενεργή πρόσβαση σε αυτό το στοιχείο."
+  },
+  "requestAccessModalApprovedSuccessV2": {
+    "message": "Η πρόσβαση εγκρίθηκε. Επιλέξτε «Έναρξη πρόσβασης» για να ξεκινήσετε."
+  },
+  "requestAccessModalRequestCreatedSuccessV2": {
+    "message": "Ζητήθηκε πρόσβαση"
+  },
+  "cancelAnytime": {
+    "message": "Cancel anytime",
+    "description": "Reassurance under the Premium upgrade button"
+  },
+  "secureCheckoutViaStripe": {
+    "message": "Secure checkout via Stripe",
+    "description": "Shown with the Premium price where checkout opens in the browser"
+  },
+  "notNow": {
+    "message": "Not now",
+    "description": "Dismisses the Premium upgrade prompt"
+  },
+  "month": {
+    "message": "month"
   }
 }
